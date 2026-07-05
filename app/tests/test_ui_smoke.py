@@ -19,7 +19,8 @@ root = tk.Tk()
 root.withdraw()
 app = tutor.TutorApp(root)
 
-app._action()                       # welcome -> first-print
+app._action()                       # welcome -> open-thonny
+app._action()                       # -> first-print
 app._action()                       # -> predict-1 (send-your-guess mode)
 assert str(app.action_btn["state"]) == "disabled"
 

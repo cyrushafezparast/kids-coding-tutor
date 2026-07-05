@@ -24,7 +24,7 @@
     {
       "id": "try-figlet",
       "kind": "try",
-      "text": "Now use your new toy! In Thonny (restart it if it was open), run:\n\nimport pyfiglet\nprint(pyfiglet.figlet_format(\"HELLO!\"))\n\nThen make it print your name. Then the silliest word you know. 🔠",
+      "text": "Now use your new toy! One important thing first: if Thonny was already open, it needs a restart to spot new packages. Close it with the X in its corner (it'll offer to save your work — say yes!), then open it again from the desktop shortcut.\n\nNow run:\n\nimport pyfiglet\nprint(pyfiglet.figlet_format(\"HELLO!\"))\n\nThen make it print your name. Then the silliest word you know. 🔠",
       "confirm": "GIANT LETTERS!"
     },
     {

@@ -25,8 +25,10 @@ BASE_SYSTEM_PROMPT = """You are Pip, a friendly coding tutor inside a learning a
 - If the child's question is confusing, ask them to say it a different way instead of guessing what they meant."""
 
 MODEL_ASLEEP = ("Pip is having a little nap and can't answer right now! 😴 "
-                "Ask a grown-up to restart the app. Your lesson is safe and "
-                "you can carry on with the Continue button.")
+                "Ask a grown-up to restart the COMPUTER — that wakes Pip's "
+                "brain up (it starts itself when the computer starts). Your "
+                "lesson is safe and you can carry on with the Continue "
+                "button meanwhile.")
 
 
 class TutorSession:

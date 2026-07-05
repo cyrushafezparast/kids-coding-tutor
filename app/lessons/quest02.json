@@ -27,7 +27,7 @@
     {
       "id": "try-1",
       "kind": "try",
-      "text": "Make a box of your own! In Thonny, make a variable called favourite_animal with your actual favourite animal inside (remember: words need quotes!), then print it.\n\nSomething like:\n\nfavourite_animal = \"axolotl\"\nprint(favourite_animal)\n\nRun it!",
+      "text": "Make a box of your own! Open Thonny (the desktop shortcut, remember — and windows side by side is the pro move). Make a variable called favourite_animal with your actual favourite animal inside (remember: words need quotes!), then print it.\n\nSomething like:\n\nfavourite_animal = \"axolotl\"\nprint(favourite_animal)\n\nRun it!",
       "confirm": "My box works!"
     },
     {

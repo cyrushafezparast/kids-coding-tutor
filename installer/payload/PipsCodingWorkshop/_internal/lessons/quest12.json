@@ -20,7 +20,7 @@
     {
       "id": "try-1",
       "kind": "try",
-      "text": "Type it into Thonny as mygame.py and run it. A game window! Change the colour (\"hotpink\"? \"black\"?), the words, the size. Close the window to stop the game.\n\n(If Thonny grumbles that it can't find pgzero, restart Thonny and try again — new packages need a fresh start.)",
+      "text": "Type it into Thonny as mygame.py and run it. A game window! Change the colour (\"hotpink\"? \"black\"?), the words, the size. Close the game window to stop the game.\n\n(If Thonny grumbles that it can't find pgzero: close Thonny with the X in its corner, open it again from the desktop shortcut, and run your game again — new packages need a fresh start.)",
       "confirm": "I have a game window!"
     },
     {

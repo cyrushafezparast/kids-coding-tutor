@@ -8,7 +8,13 @@
     {
       "id": "welcome",
       "kind": "show",
-      "text": "Welcome to your first quest! 🎉\n\nBy the end of this one, you'll have written real code that makes the computer talk. Not pretend code. The real thing, the same kind professional programmers use every day.\n\nFirst, let's look around Thonny, your code workshop. You only need to know three things today:\n\n1. The BIG WHITE SPACE at the top is where you write code.\n2. The GREEN PLAY BUTTON (▶) runs your code.\n3. The bottom part (called the Shell) is where the computer answers you."
+      "text": "Welcome to your first quest! 🎉\n\nBy the end of this one, you'll have written real code that makes the computer talk. Not pretend code. The real thing, the same kind professional programmers use every day.\n\nYou'll use TWO windows, side by side:\n• THIS one (Pip) — where the lessons live\n• THONNY — where you'll write your code"
+    },
+    {
+      "id": "open-thonny",
+      "kind": "try",
+      "text": "Let's open Thonny now!\n\n1. Look at the desktop (press the ⊞ Windows key + D if you can't see it)\n2. Find the shortcut called Thonny and double-click it\n3. A plain white window opens — that's your code workshop!\n4. Handy trick: drag Thonny to one side of the screen and Pip to the other, so you can see both at once. (Or hold ⊞ and tap the ← or → arrow keys — try it, it's magic!)\n\nYou only need to know three things about Thonny today:\n1. The BIG WHITE SPACE at the top is where you write code.\n2. The GREEN PLAY BUTTON (▶) runs your code.\n3. The bottom part (called the Shell) is where the computer answers you.",
+      "confirm": "Thonny is open!"
     },
     {
       "id": "first-print",
@@ -27,7 +33,7 @@
     {
       "id": "try-1",
       "kind": "try",
-      "text": "Your turn! Type this into the big white space in Thonny (type it yourself, don't copy, your fingers are learning too):\n\nprint(\"Hello, world!\")\n\nThen press the green play button. It might ask you to save first — call the file hello.py and save it in your Coding folder.\n\nDid the computer say hello back?",
+      "text": "Your turn! Type this into the big white space in Thonny (type it yourself, don't copy, your fingers are learning too):\n\nprint(\"Hello, world!\")\n\nThen press the green play button ▶.\n\nThonny will ask you to save first. Here's how:\n1. A saving window pops up\n2. Click Desktop in the list on the left\n3. Double-click the folder called Coding (that's YOUR programs folder!)\n4. Type the name: hello.py\n5. Click Save\n\nDid the computer say hello back in the bottom part?",
       "confirm": "It worked! The computer said Hello, world!"
     },
     {
