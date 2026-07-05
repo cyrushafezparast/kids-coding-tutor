@@ -13,7 +13,7 @@
     {
       "id": "open-thonny",
       "kind": "try",
-      "text": "Let's open Thonny now!\n\n1. Look at the desktop (press the ⊞ Windows key + D if you can't see it)\n2. Find the shortcut called Thonny and double-click it\n3. A plain white window opens — that's your code workshop!\n4. Handy trick: drag Thonny to one side of the screen and Pip to the other, so you can see both at once. (Or hold ⊞ and tap the ← or → arrow keys — try it, it's magic!)\n\nYou only need to know three things about Thonny today:\n1. The BIG WHITE SPACE at the top is where you write code.\n2. The GREEN PLAY BUTTON (▶) runs your code.\n3. The bottom part (called the Shell) is where the computer answers you.",
+      "text": "Let's open Thonny now!\n\n1. Look at the desktop (press the ⊞ Windows key + D if you can't see it)\n2. Find the shortcut called Thonny and double-click it\n\nNo Thonny on the desktop? No problem — here's a trick that opens ANY program on ANY Windows computer: press the ⊞ Windows key, type thonny, and press Enter. (Seriously, grown-ups use this for everything. Now you know it too.)\n\n3. A plain white window opens — that's your code workshop!\n4. Handy trick: drag Thonny to one side of the screen and Pip to the other, so you can see both at once. (Or hold ⊞ and tap the ← or → arrow keys — try it, it's magic!)\n\nYou only need to know three things about Thonny today:\n1. The BIG WHITE SPACE at the top is where you write code.\n2. The GREEN PLAY BUTTON (▶) runs your code.\n3. The bottom part (called the Shell) is where the computer answers you.",
       "confirm": "Thonny is open!"
     },
     {
