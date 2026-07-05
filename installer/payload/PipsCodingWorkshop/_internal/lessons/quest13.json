@@ -1,0 +1,85 @@
+{
+  "id": "quest13",
+  "title": "Apps with Buttons",
+  "badge": { "name": "App Builder", "emoji": "🪟" },
+  "needs": ["quest12"],
+  "estimated_sessions": 2,
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "show",
+      "text": "Quest 13! 🪟\n\nGames have game windows. But the OTHER programs you use — calculators, drawing tools, this very workshop — have buttons, text boxes and labels. That's called a GUI (say it 'gooey'!): a Graphical User Interface.\n\nYou installed guizero from the shop. Time to build real apps."
+    },
+    {
+      "id": "first-app",
+      "kind": "show",
+      "text": "Here's a complete app in five lines:",
+      "code": "from guizero import App, Text, PushButton\n\napp = App(title=\"My First App\")\ngreeting = Text(app, text=\"Hello!\")\n\napp.display()",
+      "after": "App is the window, Text is words in the window, and app.display() at the end switches it on (like pgzrun.go() for apps!).\n\nThat 'from guizero import ...' line is new: instead of taking the whole toy box, it names exactly which toys to take out. Same box, tidier grab."
+    },
+    {
+      "id": "button-magic",
+      "kind": "show",
+      "text": "Now the magic part: BUTTONS. A button is a function (a trick!) that runs when clicked:",
+      "code": "from guizero import App, Text, PushButton\n\ndef cheer_up():\n    greeting.value = \"YOU ARE BRILLIANT!\"\n\napp = App(title=\"Cheer Machine\")\ngreeting = Text(app, text=\"Press the button...\")\nbutton = PushButton(app, text=\"Cheer me up!\", command=cheer_up)\n\napp.display()",
+      "after": "command=cheer_up tells the button which trick to run when clicked (no () — you're HANDING it the trick, not doing it, remember teaching-isn't-doing!). And greeting.value = ... CHANGES the text that's already on screen. Click: the app talks back!"
+    },
+    {
+      "id": "try-1",
+      "kind": "try",
+      "text": "Build the Cheer Machine in Thonny as cheer.py and click that button!\n\nThen make it yours: change what it says, add a SECOND button with a different message (another def, another PushButton).",
+      "confirm": "My buttons work!"
+    },
+    {
+      "id": "textbox",
+      "kind": "show",
+      "text": "Last piece: a TextBox lets the user TYPE into your app (it's input() with a face!):",
+      "code": "from guizero import App, Text, PushButton, TextBox\n\ndef greet():\n    greeting.value = \"Hello, \" + name_box.value + \"!\"\n\napp = App(title=\"Greeter\")\nname_box = TextBox(app)\nbutton = PushButton(app, text=\"Greet me!\", command=greet)\ngreeting = Text(app, text=\"...\")\n\napp.display()",
+      "after": "name_box.value is whatever's typed in the box right now. Type a name, click, personalised hello. You've basically rebuilt your Quest 3 greeting bot — with a face!"
+    },
+    {
+      "id": "chat-checkpoint",
+      "kind": "chat",
+      "slot": "open_questions",
+      "text": "App questions? Ask Pip! Or Continue for your badge.",
+      "context": "The child is learning guizero: App (window), Text (label), PushButton (command=function_name without parentheses hands over the trick), TextBox (.value = what's typed), changing a Text's .value updates the screen, app.display() starts the app. She knows functions, if/else, lists, random.choice, and has built a pgzero game."
+    },
+    {
+      "id": "gate",
+      "kind": "gate",
+      "text": "🏅 BADGE CHALLENGE: An App of Your Own\n\nBuild myapp.py — any app you want, with the full kit:\n1. At least one TextBox (typing in)\n2. At least one PushButton running a def of yours\n3. A Text that CHANGES when the button is clicked (something.value = ...)\n\nIdeas: a compliment machine (TextBox for a name + your Quest 8 random.choice lists!), a maths quizzer, a silly fortune teller, a pet name generator...\n\nPress 'Check my program!' when it's clickable and lovable.",
+      "check": {
+        "type": "code_check",
+        "file_hint": "myapp.py",
+        "must_contain_pattern": "(?s)^(?=.*from\\s+guizero\\s+import)(?=.*TextBox)(?=.*PushButton)(?=.*command\\s*=)(?=.*def\\s)(?=.*\\.value)",
+        "must_pass_scanner": true,
+        "fail_soft_text": "Pip checks for: from guizero import ..., a TextBox, a PushButton with command=, a def for the button to run, and a .value change. Which piece is missing? (The .value one is the sneakiest to forget!)"
+      }
+    },
+    {
+      "id": "feynman",
+      "kind": "chat",
+      "slot": "feynman_confused_pip",
+      "text": "Teach Pip: why is it command=cheer_up and NOT command=cheer_up()? Pip keeps typing the brackets and everything goes weird.",
+      "context": "Play a friendly learner who keeps writing command=cheer_up() with brackets and is confused why the message appears instantly instead of on click. Ask one confused follow-up, then be convinced by her explanation (brackets DO the trick immediately; no brackets HANDS the trick to the button to do later) and thank her warmly. Keep each message to 2-3 sentences.",
+      "advance_after_turns": 3
+    },
+    {
+      "id": "badge-award",
+      "kind": "badge",
+      "text": "🏅 You earned the APP BUILDER badge!\n\nGames AND apps now. Look at your badge wall — that's not a beginner's wall anymore.\n\nWhich brings us to the very last quest. The GRAND BUILD: the biggest thing you've ever made, and this time the training wheels come all the way off. 🚀"
+    }
+  ],
+  "deck": [
+    {
+      "id": "q13-command",
+      "q": "In PushButton(app, command=cheer_up), why no brackets after cheer_up?",
+      "a": "Brackets would DO the trick right now. No brackets HANDS the trick to the button, to run later when clicked."
+    },
+    {
+      "id": "q13-value",
+      "q": "What does name_box.value give you, and what does greeting.value = \"hi\" do?",
+      "a": "The first reads what's typed in the box right now; the second changes what a Text shows on screen."
+    }
+  ]
+}

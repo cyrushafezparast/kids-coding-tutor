@@ -1,0 +1,85 @@
+{
+  "id": "quest07",
+  "title": "New Tricks",
+  "badge": { "name": "Trick Teacher", "emoji": "🎩" },
+  "needs": ["quest06"],
+  "estimated_sessions": 2,
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "show",
+      "text": "Quest 7! 🎩\n\nSo far you've used instructions OTHER people invented: print, input, forward. Today you invent YOUR OWN.\n\nA function is a trick you teach the computer once, give a name, and then use forever just by saying the name. Like teaching a dog to roll over, except the computer never forgets and never wants a biscuit."
+    },
+    {
+      "id": "first-def",
+      "kind": "show",
+      "text": "Here's a trick being taught. The magic word is def (short for 'define'):",
+      "code": "def cheer():\n    print(\"Hip hip HOORAY!\")\n    print(\"You are AMAZING!\")\n\ncheer()\ncheer()\ncheer()",
+      "after": "def cheer(): teaches the trick (the pushed-in lines are what the trick does).\ncheer() DOES the trick. Teach once, use three times — or three thousand!\n\nImportant: the def part alone does NOTHING when you run it. It's just teaching. The trick only happens when you call its name with ()."
+    },
+    {
+      "id": "predict-1",
+      "kind": "predict",
+      "text": "Sneaky check. What does this program print?",
+      "code": "def hello():\n    print(\"hi there!\")\n\nprint(\"done!\")",
+      "reveal": "Just: done!\n\nThe hello trick was TAUGHT but never CALLED — no hello() anywhere, so 'hi there!' never happens. Teaching isn't doing! This one catches everybody out at first."
+    },
+    {
+      "id": "knobs",
+      "kind": "show",
+      "text": "Now the upgrade that makes functions truly powerful: KNOBS. Remember your turtle square? Here it is as a trick with a size knob:",
+      "code": "import turtle\nt = turtle.Turtle()\n\ndef square(size):\n    for side in range(4):\n        t.forward(size)\n        t.left(90)\n\nsquare(50)\nsquare(100)\nsquare(150)",
+      "after": "size is a knob (grown-ups say 'parameter'). Each time you call square, you set the knob to a different number, and the SAME trick draws a different-sized square. Three squares, nested like Russian dolls, from one trick!"
+    },
+    {
+      "id": "try-1",
+      "kind": "try",
+      "text": "Try the knobbed square yourself in Thonny! Then twist it: add a second knob for colour:\n\ndef square(size, colour):\n    t.pencolor(colour)\n    for side in range(4):\n        t.forward(size)\n        t.left(90)\n\nsquare(80, \"red\")\nsquare(120, \"blue\")\n\nTwo knobs, endless combinations!",
+      "confirm": "My trick has knobs!"
+    },
+    {
+      "id": "chat-checkpoint",
+      "kind": "chat",
+      "slot": "open_questions",
+      "text": "Function questions? Knob confusion? Ask Pip! Or Continue to your badge.",
+      "context": "The child just learned functions: def name(): teaches a trick, name() performs it, defining alone does nothing until called, parameters are knobs (def square(size, colour)) that change what the trick does each call. She knows turtle graphics and for loops."
+    },
+    {
+      "id": "gate",
+      "kind": "gate",
+      "text": "🏅 BADGE CHALLENGE: Invent Your Own Trick\n\nWrite mytrick.py:\n1. Teach the computer a drawing trick of YOUR invention with def — it needs at least one knob (a size knob is classic, but you invent it!)\n2. The trick must have a loop inside (Loop Wrangler forever!)\n3. Call your trick at least THREE times with the knob set differently each time\n\nA star trick? A spiral trick? A triangle-tower trick? Your call, it's YOUR instruction now.\n\nPress 'Check my program!' when it's beautiful.",
+      "check": {
+        "type": "code_check",
+        "file_hint": "mytrick.py",
+        "must_contain_pattern": "(?s)^(?=.*def\\s+(\\w+)\\s*\\(\\s*\\w+)(?=.*(for|while)[^\\n]*:)(?=(.*\\1\\s*\\(){4,})",
+        "must_pass_scanner": true,
+        "fail_soft_text": "The trick is nearly taught! Pip needs: def yourtrick(knob): with a loop inside, then your trick called 3+ times with different numbers in the (). Is the def there? The loop pushed in? Three calls at the bottom (NOT pushed in)?"
+      }
+    },
+    {
+      "id": "feynman",
+      "kind": "chat",
+      "slot": "feynman_confused_pip",
+      "text": "Teach Pip: why did the hello() program only print 'done!'? Pip fell for it completely and is baffled.",
+      "context": "Play a friendly learner baffled that defining a function didn't run it. Ask one confused follow-up (like: 'but the print is RIGHT THERE in the code, why would Python just skip it?'), then be convinced (def only teaches; the body waits until the name is called with parentheses) and thank her warmly. Keep each message to 2-3 sentences.",
+      "advance_after_turns": 3
+    },
+    {
+      "id": "badge-award",
+      "kind": "badge",
+      "text": "🏅 You earned the TRICK TEACHER badge!\n\nThink about what you just did: you INVENTED an instruction that didn't exist this morning, named it, and used it like it had always been part of Python. That's what programming actually is — building new words in the computer's language.\n\nNext quest: Lots of Things at Once — lists, and a program that talks like a mad-lib machine. 📜"
+    }
+  ],
+  "deck": [
+    {
+      "id": "q7-def-vs-call",
+      "q": "What's the difference between def cheer(): and cheer()?",
+      "a": "def cheer(): TEACHES the trick (nothing happens yet). cheer() DOES the trick. Teaching isn't doing!"
+    },
+    {
+      "id": "q7-knob",
+      "q": "What's the 'knob' on a function called properly, and what does it do?",
+      "a": "A parameter. It lets the same trick behave differently each call: square(50) small, square(150) big."
+    }
+  ]
+}

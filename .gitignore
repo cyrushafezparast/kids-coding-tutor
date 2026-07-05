@@ -1,0 +1,19 @@
+# Internal project docs stay local (this repo ships the product only)
+CLAUDE.md
+CURRICULUM.md
+DECISIONS.md
+pilot/
+.claude/
+
+# Build artifacts and duplicates (installer/payload is the shipped copy)
+app/build/
+app/dist/
+app/wheels/
+app/*.spec
+
+# Runtime state
+**/__pycache__/
+**/data/
+crash.log
+install-report.txt
+DESIGN.md

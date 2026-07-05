@@ -1,0 +1,92 @@
+{
+  "id": "quest08",
+  "title": "Lots of Things at Once",
+  "badge": { "name": "List Master", "emoji": "📜" },
+  "needs": ["quest07"],
+  "estimated_sessions": 2,
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "show",
+      "text": "Quest 8! 📜\n\nA variable is a box that holds ONE thing. But what about your ten favourite songs? A hundred quiz questions? A whole toy chest?\n\nThat's a LIST: one box with lots of numbered slots. Meet one:",
+      "code": "animals = [\"axolotl\", \"red panda\", \"owl\", \"gecko\"]",
+      "after": "Square brackets, things separated by commas. One label (animals), four things inside, all in order."
+    },
+    {
+      "id": "zero-again",
+      "kind": "predict",
+      "text": "You can grab one thing from a list by its slot number, like this: animals[1]. So... what does this print? (Careful. Remember something from the loops quest...)",
+      "code": "animals = [\"axolotl\", \"red panda\", \"owl\", \"gecko\"]\nprint(animals[1])",
+      "reveal": "It prints: red panda\n\nGotcha? Computers count from ZERO — same as range! Slot 0 is axolotl, slot 1 is red panda. The first thing in any list lives in slot 0. This trips up every programmer at least fifty times. You've now used up one of your fifty!"
+    },
+    {
+      "id": "list-tools",
+      "kind": "show",
+      "text": "Lists come with tools. The three you'll use constantly:",
+      "code": "animals.append(\"dragon\")   # add to the end\nprint(len(animals))        # how many? (now 5!)\n\nfor animal in animals:     # visit each one in turn\n    print(\"I love \" + animal + \"s!\")",
+      "after": "That for loop is the same for you already know, but instead of counting numbers with range, it visits each thing in the list, one at a time, in order. The animal variable holds a different animal each trip round!"
+    },
+    {
+      "id": "try-1",
+      "kind": "try",
+      "text": "Build a list of YOUR favourite things (any theme: foods, games, dinosaurs...) with at least 4 things. Then write a loop that prints a sentence about each one.\n\nBonus wonder: add one more with append() and run it again.",
+      "confirm": "My list loop works!"
+    },
+    {
+      "id": "random-choice",
+      "kind": "show",
+      "text": "Now for the toy that makes lists FUN: random.choice picks something from a list at random. New pick every run:",
+      "code": "import random\n\nsnacks = [\"pizza\", \"ice cream\", \"a whole lemon\", \"cheese\", \"mystery soup\"]\nprint(\"Tonight you shall eat: \" + random.choice(snacks))",
+      "after": "import random opens the toy box of randomness (like import turtle opened the drawing one). Every run is a surprise. Yes, sometimes it's the whole lemon. 🍋"
+    },
+    {
+      "id": "chat-checkpoint",
+      "kind": "chat",
+      "slot": "open_questions",
+      "text": "List questions? Slot-zero grumbles? Ask Pip! Or Continue to build the Silly Sentence Machine.",
+      "context": "The child just learned lists: square-bracket boxes with numbered slots counting from 0, animals[1] grabs slot 1, append() adds to the end, len() counts, for x in list visits each item, and random.choice(list) picks randomly (needs import random). She knows functions, loops, if/else, input, variables."
+    },
+    {
+      "id": "gate",
+      "kind": "gate",
+      "text": "🏅 BADGE CHALLENGE: The Silly Sentence Machine\n\nWrite silly.py — a machine that builds a ridiculous sentence from random parts:\n1. At least TWO lists you filled yourself (like names and actions: [\"Grandma\", \"a ninja\", \"my goldfish\"] and [\"ate\", \"karate-chopped\", \"married\"]...)\n2. Use random.choice on each list\n3. Glue the picks into one sentence with + and print it\n\nRun it five times. If you don't laugh at least once, add weirder things to your lists (this is a real rule, Pip checked).\n\nThen press 'Check my program!'",
+      "check": {
+        "type": "code_check",
+        "file_hint": "silly.py",
+        "must_contain_pattern": "(?s)^(?=.*import\\s+random)(?=(.*\\w+\\s*=\\s*\\[){2,})(?=(.*random\\.choice\\s*\\(){2,})",
+        "must_pass_scanner": true,
+        "fail_soft_text": "Nearly silly enough! Pip needs: import random at the top, TWO lists in square brackets, and random.choice used at least twice (once per list). Which piece is missing?"
+      }
+    },
+    {
+      "id": "feynman",
+      "kind": "chat",
+      "slot": "feynman_confused_pip",
+      "text": "Teach Pip: why does animals[1] give the SECOND animal? Pip thinks computers just can't count. Defend the computers!",
+      "context": "Play a friendly learner convinced computers count wrong because list[1] gives the second item. Ask one confused follow-up (like: 'so what number IS the first one, and why did anyone decide that?'), then be convinced (slots count from 0; the number says how far from the start) and thank her warmly. Keep each message to 2-3 sentences.",
+      "advance_after_turns": 3
+    },
+    {
+      "id": "badge-award",
+      "kind": "badge",
+      "text": "🏅 You earned the LIST MASTER badge!\n\nBoxes, choices, loops, tricks, and now whole COLLECTIONS of things — your toolbox is basically a real programmer's toolbox now. The next two quests are where it all comes together.\n\nNext: THE BIG BUILD. Your first multi-day project. You're going to pick it, plan it, and build it. 🏗️"
+    }
+  ],
+  "deck": [
+    {
+      "id": "q8-zero",
+      "q": "What slot number does the FIRST thing in a list live in?",
+      "a": "Slot 0. Computers count from zero, same as range(). animals[0] is the first animal."
+    },
+    {
+      "id": "q8-tools",
+      "q": "What do append(), len(), and random.choice() each do to a list?",
+      "a": "append adds to the end, len counts how many things, random.choice picks one at random (needs import random)."
+    },
+    {
+      "id": "q8-loop",
+      "q": "What does 'for animal in animals:' do differently from 'for n in range(5):'?",
+      "a": "It visits each thing IN the list in order (animal holds a different item each trip) instead of counting numbers."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "quest01",
+  "title": "Hello, Python!",
+  "badge": { "name": "First Words", "emoji": "🗣️" },
+  "needs": [],
+  "estimated_sessions": 1,
+  "steps": [
+    {
+      "id": "welcome",
+      "kind": "show",
+      "text": "Welcome to your first quest! 🎉\n\nBy the end of this one, you'll have written real code that makes the computer talk. Not pretend code. The real thing, the same kind professional programmers use every day.\n\nFirst, let's look around Thonny, your code workshop. You only need to know three things today:\n\n1. The BIG WHITE SPACE at the top is where you write code.\n2. The GREEN PLAY BUTTON (▶) runs your code.\n3. The bottom part (called the Shell) is where the computer answers you."
+    },
+    {
+      "id": "first-print",
+      "kind": "show",
+      "text": "Here's the most famous line of code in the world. Nearly every programmer ever wrote this as their first line:",
+      "code": "print(\"Hello, world!\")",
+      "after": "print() is an instruction. It tells the computer: say this out loud (well, write it on the screen, computers are shy)."
+    },
+    {
+      "id": "predict-1",
+      "kind": "predict",
+      "text": "Before you run anything: what do you think the computer will show if you run this?",
+      "code": "print(\"Hello, world!\")",
+      "reveal": "It shows: Hello, world!\n\nJust the words. No quotes! The quotes are a note TO the computer, not part of the message. They mean: everything between these marks is words to say, not instructions to follow."
+    },
+    {
+      "id": "try-1",
+      "kind": "try",
+      "text": "Your turn! Type this into the big white space in Thonny (type it yourself, don't copy, your fingers are learning too):\n\nprint(\"Hello, world!\")\n\nThen press the green play button. It might ask you to save first — call the file hello.py and save it in your Coding folder.\n\nDid the computer say hello back?",
+      "confirm": "It worked! The computer said Hello, world!"
+    },
+    {
+      "id": "make-it-yours-1",
+      "kind": "try",
+      "text": "Now make it YOURS. Change the words inside the quotes to anything you like. Something silly is encouraged. The computer will say ANYTHING you put between those quotes.\n\nRun it again with the green button.",
+      "confirm": "I made it say something silly!"
+    },
+    {
+      "id": "predict-2",
+      "kind": "predict",
+      "text": "Sneaky question: what do you think happens if you run this? Look carefully — something is missing.",
+      "code": "print(Hello)",
+      "reveal": "The computer gets confused and shows a red message (an error)!\n\nWithout quotes, the computer doesn't think Hello is words to say. It thinks Hello is an INSTRUCTION, like print. And it doesn't know any instruction called Hello, so it panics.\n\nRed errors look scary but they're actually the computer being honest: 'I didn't understand, can you check that bit?' Every programmer sees hundreds of these. They're clues, not failures."
+    },
+    {
+      "id": "chat-checkpoint",
+      "kind": "chat",
+      "slot": "open_questions",
+      "text": "Anything you're wondering about so far? Ask Pip anything about print, quotes, or errors. Or press Continue if you're ready to keep going.",
+      "context": "The child just learned: print() shows words on screen; words need quotes; print(Hello) without quotes causes a NameError because Python looks for an instruction called Hello; red errors are helpful clues not failures. She is using Thonny and has run her first two programs."
+    },
+    {
+      "id": "multi-line",
+      "kind": "show",
+      "text": "One more trick and you're ready for your badge. You can use print() as many times as you want, one under the other. The computer runs them top to bottom, like reading a page:",
+      "code": "print(\"Knock knock.\")\nprint(\"Who's there?\")\nprint(\"Interrupting cow.\")\nprint(\"Interrupting cow wh...\")\nprint(\"MOO!\")",
+      "after": "Five prints, five lines on screen, in order. Top to bottom is one of the biggest rules in all of coding, and you just learned it."
+    },
+    {
+      "id": "gate",
+      "kind": "gate",
+      "text": "🏅 BADGE CHALLENGE: The Three-Line Joke\n\nWrite a brand new program that prints a joke (or a story, or a song) that is at least 3 lines long. Any joke you like.\n\nSave it as joke.py in your Coding folder, run it, and when it works, press 'Check my program!' and Pip will take a look.",
+      "check": {
+        "type": "code_check",
+        "file_hint": "joke.py",
+        "must_contain_pattern": "(?s)(print\\s*\\(.*){3,}",
+        "must_pass_scanner": true,
+        "fail_soft_text": "Nearly there! Pip counted your print() lines and found fewer than 3. Add another line or two to your joke and check again. You've got this!"
+      }
+    },
+    {
+      "id": "feynman",
+      "kind": "chat",
+      "slot": "feynman_confused_pip",
+      "text": "Last step! Pip is going to pretend to be a brand-new coder who knows NOTHING. Teach Pip why the words in print() need quotes. Explain it in your own words.",
+      "context": "Play a friendly, curious learner who doesn't understand why print(\"hello\") needs quotes. Ask one confused follow-up question (like: 'but the computer already knows hello is a word, doesn't it?'), then be convinced by her explanation and thank her. Keep each message to 2-3 sentences.",
+      "advance_after_turns": 3
+    },
+    {
+      "id": "badge-award",
+      "kind": "badge",
+      "text": "🏅 You earned the FIRST WORDS badge!\n\nYou wrote real Python today. You know print(), you know why quotes matter, you met your first error and survived, and you taught Pip something. That last one is the real secret: if you can teach it, you truly know it.\n\nNext quest: Boxes with Names — how the computer REMEMBERS things."
+    }
+  ],
+  "deck": [
+    {
+      "id": "q1-quotes",
+      "q": "Why do the words inside print() need quotes?",
+      "a": "Quotes tell the computer 'these are words to say, not instructions to follow'. Without them it looks for an instruction with that name and gets confused."
+    },
+    {
+      "id": "q1-order",
+      "q": "If a program has five print() lines, what order do they run in?",
+      "a": "Top to bottom, like reading a page."
+    },
+    {
+      "id": "q1-errors",
+      "q": "Is a red error message a failure?",
+      "a": "No, it's a clue. It's the computer honestly saying 'I didn't understand this bit, check it'. Every programmer sees them all the time."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "quest11",
+  "title": "The Package Shop",
+  "badge": { "name": "Shopper", "emoji": "🛍️" },
+  "needs": ["quest10"],
+  "estimated_sessions": 1,
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "show",
+      "text": "Quest 11! 🛍️\n\nRemember import turtle and import random — toy boxes that came WITH Python? Here's the big secret: programmers all over the world build their OWN toy boxes (called packages) and share them. Millions of them. Game makers, drawing kits, robot brains...\n\nToday you get a new power: INSTALLING packages. And with it, one of the most grown-up lessons in all of coding."
+    },
+    {
+      "id": "safety-lesson",
+      "kind": "show",
+      "text": "Here's the grown-up lesson first, because it matters:\n\n⚠️ A package is CODE SOMEONE ELSE WROTE, and installing it means letting that code run on YOUR computer. Most package-builders are wonderful. A few are tricksters who name their package almost-right (like 'pygame' vs 'pygaem') hoping someone in a hurry grabs the wrong one.\n\nThat's why your workshop has a PACKAGE SHOP: a shelf of packages that were checked, tested and locked before they ever reached you. Everything on the shelf is safe. That's not babying you — real professional programmers use checked shelves at their jobs for exactly the same reason. Trust the shelf, not the wild internet. 🛡️"
+    },
+    {
+      "id": "shop-visit",
+      "kind": "try",
+      "text": "Let's go shopping! Press the 🛍️ Package Shop button in the sidebar. You'll see what's on your shelf.\n\nInstall pyfiglet (say it 'pie-FIG-let'). It turns boring words into GIANT LETTER ART.",
+      "confirm": "pyfiglet is installed!"
+    },
+    {
+      "id": "try-figlet",
+      "kind": "try",
+      "text": "Now use your new toy! In Thonny (restart it if it was open), run:\n\nimport pyfiglet\nprint(pyfiglet.figlet_format(\"HELLO!\"))\n\nThen make it print your name. Then the silliest word you know. 🔠",
+      "confirm": "GIANT LETTERS!"
+    },
+    {
+      "id": "chat-checkpoint",
+      "kind": "chat",
+      "slot": "open_questions",
+      "text": "Package questions? Shop questions? Ask Pip! Or Continue for your badge challenge.",
+      "context": "The child just learned: packages are toy boxes other programmers share; installing means letting someone else's code run on your computer; tricksters make almost-right-named fakes (typosquatting), so her workshop uses a checked, locked shelf (the Package Shop) like professionals do. She installed pyfiglet and used pyfiglet.figlet_format. The shop shelf also has cowsay (talking animals) and rich (colourful printing), plus pgzero and guizero which unlock after this quest."
+    },
+    {
+      "id": "gate",
+      "kind": "gate",
+      "text": "🏅 BADGE CHALLENGE: The Grand Banner\n\nInstall ONE more package from the shop (cowsay 🐮 or rich 🌈 — shopkeeper's tip: cowsay has a T-rex).\n\nThen write banner.py that uses BOTH of your new packages in one program (giant letters AND a talking animal, or giant letters IN colour...). Make it announce something worth announcing!\n\nPress 'Check my program!' when it's glorious.",
+      "check": {
+        "type": "code_check",
+        "file_hint": "banner.py",
+        "must_contain_pattern": "(?s)^(?=.*import\\s+pyfiglet)(?=.*import\\s+(cowsay|rich))",
+        "must_pass_scanner": true,
+        "fail_soft_text": "Pip is looking for TWO imports: pyfiglet plus your second shop package (cowsay or rich), both used in one program. Did both installs finish? Both imports at the top?"
+      }
+    },
+    {
+      "id": "feynman",
+      "kind": "chat",
+      "slot": "feynman_confused_pip",
+      "text": "Teach Pip: why does the workshop have a package SHELF instead of letting you install anything from the whole internet? Pip thinks the shelf sounds unfair!",
+      "context": "Play a friendly learner who thinks the curated shelf is unfair and wants to install anything. Ask one challenging follow-up (like: 'but if MOST package makers are nice, why not just trust them all?'), then be convinced by her explanation (installing = running a stranger's code; almost-right-named fakes exist; even professionals use checked shelves) and thank her warmly. Keep each message to 2-3 sentences.",
+      "advance_after_turns": 3
+    },
+    {
+      "id": "badge-award",
+      "kind": "badge",
+      "text": "🏅 You earned the SHOPPER badge!\n\nAnd unlocked something big: the shelf's two best boxes just opened for you. 🎮 pgzero — the GAME MAKER, real windows and real graphics. 🪟 guizero — real apps with real buttons.\n\nNext quest: your first REAL game. The kind with a window. Deep breath. Let's go."
+    }
+  ],
+  "deck": [
+    {
+      "id": "q11-package",
+      "q": "What IS a package, really?",
+      "a": "A toy box of code another programmer wrote and shared. Installing it means letting their code run on your computer."
+    },
+    {
+      "id": "q11-shelf",
+      "q": "Why install from a checked shelf instead of anywhere on the internet?",
+      "a": "Because tricksters make almost-right-named fake packages. A checked, locked shelf means someone tested what's on it. Professionals do the same at work."
+    }
+  ]
+}

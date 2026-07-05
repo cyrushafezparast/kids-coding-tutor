@@ -1,0 +1,103 @@
+{
+  "id": "quest06",
+  "title": "Turtle Time",
+  "badge": { "name": "Turtle Artist", "emoji": "🐢" },
+  "needs": ["quest05"],
+  "estimated_sessions": 2,
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "show",
+      "text": "Quest 6! 🐢\n\nEverything so far has been words in the Shell. Today your code starts DRAWING.\n\nPython comes with a toy box called turtle: a little arrow (the 'turtle') that walks around the screen with a pen, drawing wherever it goes. You tell it where to walk. It draws. That's it. That's also how computer graphics started in real life!"
+    },
+    {
+      "id": "borrowing",
+      "kind": "show",
+      "text": "Toy boxes need to be opened before you can play. That's what import does:",
+      "code": "import turtle\nt = turtle.Turtle()\nt.forward(100)",
+      "after": "Line 1: open the turtle toy box.\nLine 2: take out a turtle and call it t (a variable, holding a turtle instead of a number!).\nLine 3: tell t to walk forward 100 steps. A drawing window will pop up — that's the turtle's playground."
+    },
+    {
+      "id": "try-1",
+      "kind": "try",
+      "text": "Run those three lines in Thonny! A window should pop up with a little arrow that's drawn a line.\n\nThen add these and run again:\n\nt.left(90)\nt.forward(100)\n\nleft(90) spins the turtle 90 degrees (a quarter turn) without moving. Walk, turn, walk... see where this is going? 👀",
+      "confirm": "My turtle draws!"
+    },
+    {
+      "id": "predict-1",
+      "kind": "predict",
+      "text": "If walk-turn makes a corner... what shape does this draw? Count the walks and turns before you answer!",
+      "code": "import turtle\nt = turtle.Turtle()\nt.forward(100)\nt.left(90)\nt.forward(100)\nt.left(90)\nt.forward(100)\nt.left(90)\nt.forward(100)",
+      "reveal": "A SQUARE! Four walks, three turns (the last side doesn't need one), all corners 90 degrees.\n\nBut oof, EIGHT lines of walk-turn-walk-turn... didn't we learn a trick for 'do the same thing again and again' last quest? 🔁"
+    },
+    {
+      "id": "loop-reveal",
+      "kind": "show",
+      "text": "The Loop Wrangler badge, meet the turtle. Same square, three lines:",
+      "code": "import turtle\nt = turtle.Turtle()\nfor side in range(4):\n    t.forward(100)\n    t.left(90)",
+      "after": "Walk-and-turn, four times. This is the moment coding gets REALLY fun: your old skills keep making your new skills stronger. And now, changing one number changes the whole shape. range(3) with left(120)? Triangle. range(5) with left(72)? Pentagon!\n\n(The turn secret: the turns must add up to 360, one full spin. 4 turns of 90, 3 turns of 120, 5 turns of 72...)"
+    },
+    {
+      "id": "pen-tricks",
+      "kind": "show",
+      "text": "Your turtle has pens and speed too:",
+      "code": "t.pencolor(\"purple\")\nt.pensize(3)\nt.speed(0)",
+      "after": "Colours by name: \"red\", \"blue\", \"hotpink\", \"gold\"... try them! pensize makes fatter lines, and speed(0) is actually the FASTEST speed (weird but true) — handy when your drawings get big."
+    },
+    {
+      "id": "star-surprise",
+      "kind": "try",
+      "text": "One more before your badge, because it's too good to keep from you. Run this:\n\nimport turtle\nt = turtle.Turtle()\nt.speed(0)\nt.pencolor(\"gold\")\nfor point in range(5):\n    t.forward(150)\n    t.left(144)\n\nA STAR! ⭐ (144 degrees is the star's secret angle: 5 turns of 144 = 720, TWO full spins, which is why the lines cross over each other.)",
+      "confirm": "⭐ WHOA"
+    },
+    {
+      "id": "chat-checkpoint",
+      "kind": "chat",
+      "slot": "open_questions",
+      "text": "Turtle questions? Angle mysteries? Ask Pip! Or go straight for your badge.",
+      "context": "The child just learned turtle graphics: import turtle, t = turtle.Turtle(), t.forward(steps), t.left(degrees)/t.right(degrees), pencolor/pensize/speed(0)=fastest, drawing shapes with for loops (turns sum to 360 for simple shapes; a 5-point star uses left(144)). She knows for loops with range from quest 5."
+    },
+    {
+      "id": "gate",
+      "kind": "gate",
+      "text": "🏅 BADGE CHALLENGE: Your Own Masterpiece\n\nWrite myart.py: a drawing that is YOURS. The only rules:\n1. It must use a loop (that's the badge skill!)\n2. At least one colour\n\nIdeas if you want them: a shape with LOTS of sides, a star with more points (7 points, left(154.28) — trust me), a spiral (make forward's number grow: try t.forward(size) with size = size + 5 inside the loop), or shapes drawn inside a loop inside another loop... 🤯\n\nWhen you love it, press 'Check my program!' — and then show a real human!",
+      "check": {
+        "type": "code_check",
+        "file_hint": "myart.py",
+        "must_contain_pattern": "(?s)^(?=.*import\\s+turtle)(?=.*(for|while)[^\\n]*:)(?=.*forward\\s*\\()",
+        "must_pass_scanner": true,
+        "fail_soft_text": "Pip wants to see: import turtle at the top, a loop (for or while), and at least one forward() inside it. Check those three pieces and try again — the masterpiece is close!"
+      }
+    },
+    {
+      "id": "feynman",
+      "kind": "chat",
+      "slot": "feynman_confused_pip",
+      "text": "Teach Pip: why does a loop with forward(100) and left(90) make a square, and what would you change to make a triangle? Pip's spatial imagination is terrible. Help!",
+      "context": "Play a friendly learner who can't picture why walk-and-turn in a loop makes shapes. Ask one confused follow-up (like: 'but why 120 degrees for a triangle when its corners look pointier than a square's?'), then be convinced (the turtle turns the OUTSIDE angle; all turns add to 360) and thank her warmly. Keep each message to 2-3 sentences.",
+      "advance_after_turns": 3
+    },
+    {
+      "id": "badge-award",
+      "kind": "badge",
+      "text": "🏅 You earned the TURTLE ARTIST badge!\n\nYou're not just writing code anymore, you're making ART with it. Stick your masterpiece on the fridge (screenshots count).\n\nNext quest: New Tricks — you'll teach the computer to remember your drawings as commands you invented, like draw_star(any_size_you_want). You're about to invent your own instructions!"
+    }
+  ],
+  "deck": [
+    {
+      "id": "q6-import",
+      "q": "What does import turtle actually do?",
+      "a": "Opens Python's turtle toy box so your program can use what's inside. No import, no turtle."
+    },
+    {
+      "id": "q6-angles",
+      "q": "What's the turn secret for drawing a simple closed shape with a loop?",
+      "a": "The turns have to add up to 360 (one full spin): 4 turns of 90 for a square, 3 of 120 for a triangle, 5 of 72 for a pentagon."
+    },
+    {
+      "id": "q6-speed",
+      "q": "What does t.speed(0) do, surprisingly?",
+      "a": "It's the FASTEST speed, not the slowest. Weird but true."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "quest12",
+  "title": "A Real Game Window",
+  "badge": { "name": "Game Maker", "emoji": "🎮" },
+  "needs": ["quest11"],
+  "estimated_sessions": 3,
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "show",
+      "text": "Quest 12! 🎮\n\nToday: a REAL game. A window. Graphics. Things that move when you press keys.\n\nFirst, the game maker's secret. Every video game ever made — Minecraft, Mario, all of them — is secretly just TWO functions running super fast:\n\n🖌️ draw() — paint the screen\n⚙️ update() — move everything a tiny bit\n\nThe computer calls them 60 times every second. Draw, nudge, draw, nudge... so fast it looks like smooth movement. Like a flipbook!"
+    },
+    {
+      "id": "first-window",
+      "kind": "show",
+      "text": "You installed pgzero from the shop. Here's your first game window:",
+      "code": "import pgzrun\n\nWIDTH = 500\nHEIGHT = 400\n\ndef draw():\n    screen.fill(\"darkblue\")\n    screen.draw.text(\"MY GAME!\", center=(250, 100), fontsize=60)\n\npgzrun.go()",
+      "after": "WIDTH and HEIGHT set the window size (they MUST be in capitals — pgzero looks for those exact names). screen.fill paints the background, screen.draw.text writes on it. And pgzrun.go() at the bottom starts the engine. Nothing between def draw(): and pgzrun.go() runs on its own — the ENGINE calls draw() for you, 60 times a second!"
+    },
+    {
+      "id": "try-1",
+      "kind": "try",
+      "text": "Type it into Thonny as mygame.py and run it. A game window! Change the colour (\"hotpink\"? \"black\"?), the words, the size. Close the window to stop the game.\n\n(If Thonny grumbles that it can't find pgzero, restart Thonny and try again — new packages need a fresh start.)",
+      "confirm": "I have a game window!"
+    },
+    {
+      "id": "moving-ball",
+      "kind": "show",
+      "text": "Now MOVEMENT. Variables + update() = animation:",
+      "code": "import pgzrun\n\nWIDTH = 500\nHEIGHT = 400\nball_y = 0\n\ndef draw():\n    screen.fill(\"darkblue\")\n    screen.draw.filled_circle((250, ball_y), 20, \"gold\")\n\ndef update():\n    global ball_y\n    ball_y = ball_y + 3\n\npgzrun.go()",
+      "after": "update() adds 3 to ball_y sixty times a second, and draw() paints the ball at its new spot each time. Falling! ⚽\n\n(That global line tells Python 'I mean the ball_y box at the top, not a new one'. Functions get forgetful about outside boxes when they want to CHANGE them; global un-forgets. You'll write it a lot in games.)"
+    },
+    {
+      "id": "keyboard",
+      "kind": "show",
+      "text": "And CONTROL. The keyboard is just a bunch of true/false answers you can check with if:",
+      "code": "paddle_x = 250\n\ndef update():\n    global paddle_x\n    if keyboard.left:\n        paddle_x = paddle_x - 5\n    if keyboard.right:\n        paddle_x = paddle_x + 5",
+      "after": "While the left arrow is held down, keyboard.left is True, so the paddle slides 5 left every update — 300 pixels a second. Everything you learned in Making Choices, running 60 times a second!"
+    },
+    {
+      "id": "try-2",
+      "kind": "try",
+      "text": "Build the catch game! Put it all together in catch.py:\n\n• The falling gold ball (from the moving-ball example)\n• A paddle you control: in draw() add\n  screen.draw.filled_rect(Rect((paddle_x - 50, 370), (100, 20)), \"white\")\n• In update(), the keyboard code, AND the catch check:\n\n    if ball_y > 360 and abs(ball_x - paddle_x) < 60:\n        ball_y = 0\n\n(abs() means 'ignore the minus sign' — it measures how far apart two things are. So that line says: if the ball reached paddle height AND is close to the paddle, it's caught — back to the top!)\n\nRun it. Miss the ball on purpose too — what happens? (It falls forever. We'll fix that next!)",
+      "confirm": "I can catch the ball!"
+    },
+    {
+      "id": "chat-checkpoint",
+      "kind": "chat",
+      "slot": "open_questions",
+      "text": "Game questions? The global thing? The 60-times-a-second thing? Ask Pip! Then Continue for the badge: turning your catch game into a REAL game with a score.",
+      "context": "The child is building her first pgzero game (catch the falling ball). She knows: WIDTH/HEIGHT constants, draw() paints and update() nudges 60x/second, screen.fill/draw.text/filled_circle/filled_rect, keyboard.left/right are True while held, global lets update() change top-level variables, abs() measures distance apart, and her catch check resets ball_y to 0. pgzrun.go() starts the engine. If she asks about sounds or images: those need asset files, coming in the Grand Build quest."
+    },
+    {
+      "id": "gate",
+      "kind": "gate",
+      "text": "🏅 BADGE CHALLENGE: Make It a GAME\n\nA game needs stakes! Upgrade catch.py:\n1. A score variable — +1 every catch — shown on screen with screen.draw.text (hint: str(score) turns the number into drawable words)\n2. When the ball is missed, something must happen (score back to 0? ball speeds up? your call, you're the designer)\n3. One touch that makes it YOURS: colours, speeds, a second ball, a funny title...\n\nPlaytest it (that's really the job's name!), then press 'Check my program!'",
+      "check": {
+        "type": "code_check",
+        "file_hint": "catch.py",
+        "must_contain_pattern": "(?s)^(?=.*import\\s+pgzrun)(?=.*def\\s+draw\\s*\\()(?=.*def\\s+update\\s*\\()(?=.*score)(?=.*pgzrun\\.go\\s*\\()",
+        "must_pass_scanner": true,
+        "fail_soft_text": "Nearly a game! Pip checks for: import pgzrun, def draw(), def update(), a score variable, and pgzrun.go() at the bottom. All five there? If it runs but Pip still grumbles, tell Pip!"
+      }
+    },
+    {
+      "id": "feynman",
+      "kind": "chat",
+      "slot": "feynman_confused_pip",
+      "text": "Teach Pip: how does a still picture become smooth movement in a game? Pip has never understood this and is VERY excited to learn it from a real game maker.",
+      "context": "Play a friendly learner amazed by game animation. Ask one confused follow-up (like: 'but if draw() paints the whole screen fresh every time, why doesn't it flicker?'), then be convinced by her flipbook explanation (update nudges positions, draw repaints, 60x/second is too fast for eyes to see the steps) and thank her warmly. Keep each message to 2-3 sentences.",
+      "advance_after_turns": 3
+    },
+    {
+      "id": "badge-award",
+      "kind": "badge",
+      "text": "🏅 You earned the GAME MAKER badge!\n\nYou made a real video game today. Window, graphics, controls, score — the actual ingredients, the actual way. Every game you've ever played is this exact loop wearing fancier clothes.\n\nNext quest: real APPS with buttons and text boxes — and then the Grand Build finale. 🪟"
+    }
+  ],
+  "deck": [
+    {
+      "id": "q12-loop",
+      "q": "What two functions is every video game secretly made of, and who calls them?",
+      "a": "draw() paints the screen, update() nudges everything a tiny bit. The game engine calls them ~60 times a second."
+    },
+    {
+      "id": "q12-global",
+      "q": "Why do game functions need the 'global' line?",
+      "a": "So update() can CHANGE a variable that lives at the top of the file instead of making its own new one."
+    },
+    {
+      "id": "q12-keyboard",
+      "q": "What is keyboard.left, really?",
+      "a": "A true/false answer: True while the left arrow is held down. You check it with if inside update()."
+    }
+  ]
+}

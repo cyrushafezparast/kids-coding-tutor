@@ -1,0 +1,56 @@
+{
+ "shelf": [
+  {
+   "name": "pyfiglet",
+   "version": "1.0.4",
+   "import_name": "pyfiglet",
+   "emoji": "🔠",
+   "unlocked_by_badge": "Puzzle Solver",
+   "blurb": "Turns words into GIANT letter-art banners. Instant wow."
+  },
+  {
+   "name": "cowsay",
+   "version": "6.1",
+   "import_name": "cowsay",
+   "emoji": "🐮",
+   "unlocked_by_badge": "Puzzle Solver",
+   "blurb": "A cow that says whatever you tell it to. And a dragon. And a T-rex."
+  },
+  {
+   "name": "rich",
+   "version": "15.0.0",
+   "import_name": "rich",
+   "emoji": "🌈",
+   "unlocked_by_badge": "Puzzle Solver",
+   "blurb": "Colours, tables and sparkle for your printing."
+  },
+  {
+   "name": "pgzero",
+   "version": "1.2.1",
+   "import_name": "pgzrun",
+   "emoji": "🎮",
+   "unlocked_by_badge": "Shopper",
+   "blurb": "THE game maker. Real windows, real graphics, real games."
+  },
+  {
+   "name": "guizero",
+   "version": "1.6.0",
+   "import_name": "guizero",
+   "emoji": "🪟",
+   "unlocked_by_badge": "Shopper",
+   "blurb": "Build real apps with buttons and boxes, like the ones grown-ups use."
+  }
+ ],
+ "wheel_hashes": {
+  "cowsay-6.1-py3-none-any.whl": "274b1e6fc1b966d53976333eb90ac94cb07a450a700b455af9fbdf882244b30a",
+  "guizero-1.6.0-py3-none-any.whl": "241e54f8a11c8faff53b1f6a2abdd486b8338b6f49674daad8c33dd58c910e09",
+  "markdown_it_py-4.2.0-py3-none-any.whl": "9f7ebbcd14fe59494226453aed97c1070d83f8d24b6fc3a3bcf9a38092641c4a",
+  "mdurl-0.1.2-py3-none-any.whl": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+  "numpy-2.2.6-cp310-cp310-win_amd64.whl": "f0fd6321b839904e15c46e0d257fdd101dd7f530fe03fd6359c1ea63738703f3",
+  "pgzero-1.2.1-py3-none-any.whl": "734e1de1a99804c2610f90aa419411fc2b31200b9d683b6c9fc710c7a8e36606",
+  "pyfiglet-1.0.4-py3-none-any.whl": "65b57b7a8e1dff8a67dc8e940a117238661d5e14c3e49121032bd404d9b2b39f",
+  "pygame-2.6.1-cp310-cp310-win_amd64.whl": "00827aba089355925902d533f9c41e79a799641f03746c50a374dc5c3362e43d",
+  "pygments-2.20.0-py3-none-any.whl": "81a9e26dd42fd28a23a2d169d86d7ac03b46e2f8b59ed4698fb4785f946d0176",
+  "rich-15.0.0-py3-none-any.whl": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb"
+ }
+}

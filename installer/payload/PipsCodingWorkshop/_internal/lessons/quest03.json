@@ -1,0 +1,85 @@
+{
+  "id": "quest03",
+  "title": "Talking Programs",
+  "badge": { "name": "Chatterbox", "emoji": "💬" },
+  "needs": ["quest02"],
+  "estimated_sessions": 1,
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "show",
+      "text": "Quest 3! 💬\n\nSo far, your programs do all the talking. Today, the computer learns to LISTEN.\n\nThere's a magic instruction called input(). When the computer reaches it, it STOPS, waits for someone to type something, and then keeps whatever they typed. It's like the program asking a question and holding out a box for the answer."
+    },
+    {
+      "id": "first-input",
+      "kind": "show",
+      "text": "Watch how it works. input() asks the question, and the answer goes straight into a box:",
+      "code": "name = input(\"What is your name? \")\nprint(\"Hello, \" + name + \"!\")",
+      "after": "Line 1: ask the question, put whatever they type into the name box.\nLine 2: build a greeting by sticking words together (remember \"5\" + \"5\" from last quest? Same glue!)."
+    },
+    {
+      "id": "predict-1",
+      "kind": "predict",
+      "text": "If you run that program and type Maya when it asks, what exactly will the second line print?",
+      "code": "name = input(\"What is your name? \")\nprint(\"Hello, \" + name + \"!\")",
+      "reveal": "It prints: Hello, Maya!\n\nThe name box holds Maya, and the + glue sticks \"Hello, \" + Maya + \"!\" into one message. Notice the space after the comma in \"Hello, \" — without it you'd get Hello,Maya. Computers only do EXACTLY what you say!"
+    },
+    {
+      "id": "try-1",
+      "kind": "try",
+      "text": "Your turn! Make greet.py: ask for a name with input(), then say something nice back using the + glue.\n\nRun it and answer your own question in the bottom part of Thonny (the Shell) — that's where the conversation happens!",
+      "confirm": "My program talked to me!"
+    },
+    {
+      "id": "chat-checkpoint",
+      "kind": "chat",
+      "slot": "open_questions",
+      "text": "By the way, THIS is what you asked Pip about ages ago if you ever wondered 'how do I make it say hi when I press enter'. input() is the answer! Questions? Or Continue when ready.",
+      "context": "The child just learned input(): it pauses the program, waits for typed text plus Enter, and returns what was typed so it can be stored in a variable. She knows variables (boxes) and string joining with +. Typing happens in Thonny's Shell pane at the bottom."
+    },
+    {
+      "id": "two-questions",
+      "kind": "show",
+      "text": "A program can ask as many questions as it likes. Each answer needs its own box:",
+      "code": "animal = input(\"What is your favourite animal? \")\nsound = input(\"What sound does it make? \")\nprint(\"A \" + animal + \" that says \" + sound + \"?! Amazing!\")",
+      "after": "Two questions, two boxes, one silly sentence built from both. This is your badge challenge shape!"
+    },
+    {
+      "id": "gate",
+      "kind": "gate",
+      "text": "🏅 BADGE CHALLENGE: The Greeting Bot\n\nWrite greetbot.py: a bot that asks TWO different questions with input(), keeps both answers in boxes, and then prints ONE reply that uses BOTH answers.\n\nMake it silly. Silly is encouraged.\n\nSave it in your Coding folder, test it, then press 'Check my program!'",
+      "check": {
+        "type": "code_check",
+        "file_hint": "greetbot.py",
+        "must_contain_pattern": "(?s)^(?=(.*\\w+\\s*=\\s*input\\s*\\(){2,})(?=.*print\\s*\\()",
+        "must_pass_scanner": true,
+        "fail_soft_text": "Nearly! Pip is looking for TWO lines that each put an input() answer into a box (like name = input(\"...\")), and then a print() that uses them. Check you have both questions and try again!"
+      }
+    },
+    {
+      "id": "feynman",
+      "kind": "chat",
+      "slot": "feynman_confused_pip",
+      "text": "Teach Pip: what does input() do when the program reaches it? Pip will play confused. You know the drill!",
+      "context": "Play a friendly, curious learner who doesn't understand what input() does. Ask one confused follow-up (like: 'but how does the program know when I finished typing?'), then be convinced by her explanation (Enter finishes the answer) and thank her warmly. Keep each message to 2-3 sentences.",
+      "advance_after_turns": 3
+    },
+    {
+      "id": "badge-award",
+      "kind": "badge",
+      "text": "🏅 You earned the CHATTERBOX badge!\n\nYour programs can talk AND listen now. That's a real conversation, and conversations are the start of games: a quiz asks questions, a guessing game listens to guesses...\n\nWhich is exactly where we're going. Next quest: Making Choices — teaching the computer to say 'if you got it RIGHT, do this, or ELSE do that'."
+    }
+  ],
+  "deck": [
+    {
+      "id": "q3-input",
+      "q": "What does input() do when the program reaches it?",
+      "a": "The program stops and waits. Whatever you type (until you press Enter) gets handed back, usually into a variable box."
+    },
+    {
+      "id": "q3-glue",
+      "q": "How do you stick words and a variable together in a print()?",
+      "a": "With + glue, like print(\"Hello, \" + name + \"!\"). Mind the spaces inside the quotes!"
+    }
+  ]
+}

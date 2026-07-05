@@ -1,0 +1,82 @@
+{
+  "id": "quest10",
+  "title": "Puzzle Power",
+  "badge": { "name": "Puzzle Solver", "emoji": "🧩" },
+  "needs": ["quest09"],
+  "estimated_sessions": 2,
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "show",
+      "text": "Quest 10! 🧩\n\nBuilders build. But the best coders are also puzzle solvers: give them a tricky little problem and they crack it with the tools they have.\n\nThis quest trains the ONE habit that separates puzzle-crackers from puzzle-panickers:\n\n✋ PLAN IN WORDS BEFORE CODE.\n\nSay what you'd do as a human first. THEN teach it to the computer. Watch:"
+    },
+    {
+      "id": "demo-plan",
+      "kind": "show",
+      "text": "Puzzle: print every number from 1 to 100, but for numbers in the 3 times table, print 'CLAP' instead.\n\nThe words-first plan:\n1. Go through numbers 1 to 100 (that's a for loop)\n2. For each one, check: is it in the 3 times table? (an if)\n3. If yes print CLAP, if no print the number\n\nThe only NEW thing: how does a computer check 'is it in the 3 times table?' Meet % — the remainder sign. 9 % 3 is 0 (9 shared between 3 leaves nothing). 10 % 3 is 1 (one left over). So 'number % 3 == 0' asks 'does 3 fit perfectly?'",
+      "code": "for number in range(1, 101):\n    if number % 3 == 0:\n        print(\"CLAP\")\n    else:\n        print(number)",
+      "after": "(Also new: range(1, 101) means 'start at 1, stop before 101'. Handy!) Every line of that code came straight from one line of the words-plan. The plan did the thinking; the code just wrote it down."
+    },
+    {
+      "id": "try-1",
+      "kind": "try",
+      "text": "Your turn, same puzzle but YOURS: numbers 1 to 50, and for the 5 times table print 'BOING' instead.\n\nSay your plan OUT LOUD first (really! out loud!), then code it in Thonny as boing.py.",
+      "confirm": "BOING works!"
+    },
+    {
+      "id": "puzzle-menu",
+      "kind": "show",
+      "text": "Now the real training. Below are three classic puzzles. You'll crack ONE for your badge (crack more if you're hungry). For each: words-plan first, then code, then test with a case you know the answer to!\n\n🧩 THE BIGGEST — a list of numbers, like scores = [23, 61, 8, 99, 45]. Find and print the biggest WITHOUT using max() (pretend it doesn't exist). Hint-if-stuck: keep a 'best so far' box and visit each number...\n\n🧩 THE BACKWARDS WORD — ask for a word with input(), print it reversed. No cheating shortcuts — build it! Hint: you can loop over a word's letters just like a list, and glue letters onto the FRONT of an answer word...\n\n🧩 THE COUNTING MACHINE — a list of numbers; print how many are bigger than 10, and the total of ALL of them. Two answers, one loop."
+    },
+    {
+      "id": "chat-plan",
+      "kind": "chat",
+      "slot": "open_questions",
+      "text": "Which puzzle are you cracking? Tell Pip your words-plan BEFORE you write any code. Pip will tell you if your plan sounds solid (without giving the answer away!).",
+      "context": "The child picked one of three puzzles: find-the-biggest without max() (plan: best-so-far variable, compare each), reverse a word (plan: loop letters, glue each onto the front), or count-bigger-than-10 plus total (plan: two counter variables, one loop). Listen to her plan, confirm what's solid, and if a piece is missing ask ONE nudging question (like 'what happens when a number is smaller than your best so far?'). DO NOT give code or the full answer. Keep messages to 2-3 sentences.",
+      "advance_after_turns": 4
+    },
+    {
+      "id": "gate",
+      "kind": "gate",
+      "text": "🏅 BADGE CHALLENGE: Crack It\n\nCode your chosen puzzle as puzzle.py. Test it with numbers/words where you KNOW the right answer (that's how you catch a lying program!).\n\nStuck? That's puzzle-normal. Re-say your plan out loud; the bug is usually a plan-step your code skipped. Pip gives hints, never answers.\n\nPress 'Check my program!' when it's cracked.",
+      "check": {
+        "type": "code_check",
+        "file_hint": "puzzle.py",
+        "must_contain_pattern": "(?s)^(?=.*(for|while))(?=.*if\\s|.*\\+)",
+        "must_pass_scanner": true,
+        "fail_soft_text": "Pip expected a loop in there (all three puzzles need one!). If your solution truly works without a loop, you've either invented something amazing or found a shortcut — tell Pip about it!"
+      }
+    },
+    {
+      "id": "feynman",
+      "kind": "chat",
+      "slot": "feynman_confused_pip",
+      "text": "Teach Pip your solution! Walk through your words-plan and how each plan-step became code. Pip will play the confused apprentice one more time.",
+      "context": "Play a friendly apprentice learning her puzzle solution. Ask one confused follow-up about the trickiest step (for biggest: 'why does the best-so-far start at the first number?'; for reverse: 'why glue onto the FRONT?'; for counting: 'why two separate counter boxes?'), then be convinced and thank her warmly. Keep each message to 2-3 sentences.",
+      "advance_after_turns": 3
+    },
+    {
+      "id": "badge-award",
+      "kind": "badge",
+      "text": "🏅 You earned the PUZZLE SOLVER badge!\n\nThe plan-first habit you just trained is the actual secret. Puzzles that look impossible are just plans you haven't said out loud yet.\n\nNow. You've earned what comes next. The next quest opens the PACKAGE SHOP: new toy boxes, built by programmers around the world, including the one that makes REAL GAMES with graphics. 🎮"
+    }
+  ],
+  "deck": [
+    {
+      "id": "q10-plan",
+      "q": "What do you do BEFORE writing code on a tricky puzzle?",
+      "a": "Plan in words first — say what you'd do as a human, step by step. Then each plan-step becomes a line of code."
+    },
+    {
+      "id": "q10-remainder",
+      "q": "What does the % sign tell you, and what does number % 3 == 0 ask?",
+      "a": "% gives the remainder after sharing. number % 3 == 0 asks 'does 3 fit perfectly?' — true for the 3 times table."
+    },
+    {
+      "id": "q10-test",
+      "q": "How do you catch a lying program?",
+      "a": "Test it with an input where you already KNOW the right answer, and check the program agrees."
+    }
+  ]
+}

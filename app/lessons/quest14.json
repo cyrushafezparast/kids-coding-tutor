@@ -1,0 +1,82 @@
+{
+  "id": "quest14",
+  "title": "The Grand Build",
+  "badge": { "name": "Graduate", "emoji": "🎓" },
+  "needs": ["quest13"],
+  "estimated_sessions": 6,
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "show",
+      "text": "THE GRAND BUILD. 🎓\n\nThe final quest. One big rule this time: PIP DOESN'T DECIDE ANYTHING. You're the designer, the planner, the builder and the tester. Pip becomes what real programmers have: a helpful colleague you can ask things.\n\nYou'll make a complete game or app, over as many sessions as it takes. It will be the biggest thing you've ever built. You have every tool you need — you've had them for a while now, actually."
+    },
+    {
+      "id": "the-brief",
+      "kind": "show",
+      "text": "The brief (this is what project instructions look like in real jobs!):\n\n🚀 BUILD: a game (pgzero) or an app (guizero) — your idea, not a lesson's.\n\nIt must have:\n1. A BEGINNING: a title screen or welcome state\n2. A MIDDLE that responds to the player/user\n3. An END: winning, losing, a result, a grand finale\n4. At least TWO of your power tools: functions with knobs, lists, random, score-keeping...\n\nThe pro trick for beginnings and endings — a mode box:\n\nmode = \"menu\"\n\nIn a game, update() and draw() check it: if mode == \"menu\": show the title... if mode == \"playing\": run the game... When the player starts: mode = \"playing\". When they win: mode = \"end\". One variable, whole game shape!"
+    },
+    {
+      "id": "chat-pitch",
+      "kind": "chat",
+      "slot": "open_questions",
+      "text": "Pitch Pip your idea! What are you building? What happens at the beginning, middle and end? (Real designers pitch before they build. Pip will listen and ask ONE good question, like a good colleague.)",
+      "context": "The child is pitching her Grand Build (final capstone): a pgzero game or guizero app with beginning/middle/end structure using a mode variable. Listen to the pitch, celebrate what's specific, ask exactly ONE good colleague-question (about an edge she hasn't thought of, like 'what happens when the score hits zero?' or 'can the player play again after the end?'). DO NOT design it for her or write code. Keep messages to 2-4 sentences.",
+      "advance_after_turns": 4
+    },
+    {
+      "id": "milestone-plan",
+      "kind": "try",
+      "text": "📋 MILESTONE 0: The plan, in writing\n\nOpen a new file grandplan.txt (yes, .txt — plans are words!) in your Coding folder and write:\n• What you're building, one sentence\n• The beginning / middle / end, one line each\n• Your milestone list: 3 to 5 'it works when...' steps, smallest first\n\nThis file is your map. When you feel lost mid-build (everyone does), read your own map.",
+      "confirm": "My plan is written!"
+    },
+    {
+      "id": "milestone-build",
+      "kind": "try",
+      "text": "🧱 THE BUILD\n\nWork your milestones in order, over as many sessions as you need. The workshop rules you know:\n• Small and working beats big and broken — run after every bite\n• Red errors are clues: read the line number\n• Stuck 10+ minutes: ask Pip (paste the error AND the code around it)\n• End every session at something WORKING, even if small\n\nCome back and press the button below when every milestone on your map is done. Take your time. Grand things aren't rushed. 🏗️",
+      "confirm": "Every milestone is DONE!"
+    },
+    {
+      "id": "milestone-test",
+      "kind": "try",
+      "text": "🔍 THE TEST WEEK\n\nBefore a game ships, it survives testers. Yours needs three:\n1. YOU, playing meanly: type nonsense, click everything, try to break it\n2. A HUMAN who isn't you: watch silently (hard!), note where they get confused\n3. TIME: leave it alone for a day, come back, play fresh. You'll spot things!\n\nFix what you find. Polish one thing until it delights you.",
+      "confirm": "Tested by three testers!"
+    },
+    {
+      "id": "gate",
+      "kind": "gate",
+      "text": "🏅 THE FINAL GATE\n\nPress 'Check my program!' and show Pip the masterpiece file.\n\nThen the real finale: DEMO DAY. Gather your audience (family counts, pets count extra), introduce your creation by name, and let them play. Take a photo of it running. You built this. 🎓",
+      "check": {
+        "type": "code_check",
+        "file_hint": "your grand build file",
+        "must_contain_pattern": "(?s)^(?=.*(import\\s+pgzrun|from\\s+guizero\\s+import))(?=.*def\\s)(?=.*if\\s)(?=.*(mode|state|screen_name|\\[)).*",
+        "must_pass_scanner": true,
+        "fail_soft_text": "Pip expects: pgzero or guizero, your own defs, ifs, and some shape-keeping (a mode/state variable or lists). If it's all there and Pip still grumbles, tell Pip what you built — the checker might be the one who's wrong, and you can tell it so!"
+      }
+    },
+    {
+      "id": "feynman",
+      "kind": "chat",
+      "slot": "feynman_confused_pip",
+      "text": "The last conversation of the course! Tell Pip about demo day, and then answer the graduate question: what do you know now that Day-1-you (the one who typed print(\"Hello, world!\")) wouldn't believe?",
+      "context": "This is the course's final conversation. The child just demoed her capstone. Ask about demo day and celebrate specifics warmly. Then reflect with her on the distance from print('Hello, world!') to here. Be genuinely moved, not saccharine. Do not give a next assignment; the graduation message comes after this chat. Keep messages to 2-4 sentences.",
+      "advance_after_turns": 4
+    },
+    {
+      "id": "badge-award",
+      "kind": "badge",
+      "text": "🎓 YOU ARE A GRADUATE. 🎓\n\nFourteen quests. A wall of badges. Games, apps, art, puzzles — all built by you.\n\nHere's the truth about coding: there is no finish line, only bigger adventures. The workshop stays open forever: keep building, keep asking Pip things, keep breaking stuff on purpose to see how it works.\n\nYou know how this ends. You've printed it a hundred times by now.\n\nHello, world. It's your move. 🌍"
+    }
+  ],
+  "deck": [
+    {
+      "id": "q14-mode",
+      "q": "How does one variable give a game a beginning, middle and end?",
+      "a": "A mode box (like mode = \"menu\"): draw() and update() check it with ifs and behave differently for menu/playing/end. Changing the box changes the whole game's state."
+    },
+    {
+      "id": "q14-testing",
+      "q": "Name the three testers every project needs before demo day.",
+      "a": "You playing meanly (trying to break it), a human who isn't you (watch where they get confused), and time (come back fresh a day later)."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "quest05",
+  "title": "Doing It Again",
+  "badge": { "name": "Loop Wrangler", "emoji": "🔁" },
+  "needs": ["quest04"],
+  "estimated_sessions": 2,
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "show",
+      "text": "Quest 5! 🔁\n\nImagine writing print(\"hip hip hooray!\") a hundred times. Your fingers would fall off.\n\nComputers LOVE doing things over and over, and loops are how you ask. Today you learn the two loop words: for (do it THIS many times) and while (keep going UNTIL I say stop)."
+    },
+    {
+      "id": "first-for",
+      "kind": "show",
+      "text": "Here's a for loop doing a hundred hoorays in two lines:",
+      "code": "for number in range(100):\n    print(\"hip hip hooray!\")",
+      "after": "range(100) means 'do this 100 times'. The pushed-in line is what gets repeated (pushed-in lines belong to their loop, just like with if!). Two lines of code, one hundred hoorays."
+    },
+    {
+      "id": "predict-1",
+      "kind": "predict",
+      "text": "The loop actually COUNTS as it goes, and you can peek at its counting. What do you think this prints?",
+      "code": "for number in range(5):\n    print(number)",
+      "reveal": "It prints:\n0\n1\n2\n3\n4\n\nSurprise! Computers start counting at ZERO, not one. So range(5) counts 0, 1, 2, 3, 4 — that's still five numbers, it just starts early. Weird but true, and you'll get used to it fast."
+    },
+    {
+      "id": "try-1",
+      "kind": "try",
+      "text": "Your turn: write a loop in Thonny that prints your name 10 times. Then change the 10 to 1000 and run it again. Feel that power!",
+      "confirm": "I am powerful!"
+    },
+    {
+      "id": "while-intro",
+      "kind": "show",
+      "text": "The second loop word is while: keep going as long as something is true. Here's your quiz from last quest, upgraded so it won't take no for an answer:",
+      "code": "answer = input(\"What is 7 x 8? \")\nwhile answer != \"56\":\n    print(\"Not quite, try again!\")\n    answer = input(\"What is 7 x 8? \")\nprint(\"YES! 56! You got there!\")",
+      "after": "!= means 'is NOT the same as'. So: WHILE the answer is not 56, keep asking. The moment it IS 56, the loop ends. This is how games ask 'play again?' and how password screens keep asking!"
+    },
+    {
+      "id": "infinite-on-purpose",
+      "kind": "try",
+      "text": "⚠️ Now we're going to break something ON PURPOSE (best part of coding, honestly).\n\nType this in Thonny and run it:\n\nwhile 1 == 1:\n    print(\"WHEEEE!\")\n\nIt will never stop on its own, because 1 is ALWAYS equal to 1! This is called an infinite loop. Watch it go for a bit... then press the RED STOP button in Thonny (or hold Ctrl and press C) to stop it.\n\nEvery programmer makes an infinite loop by accident sometimes. Now you've made one on purpose, you know exactly what it looks like AND how to escape. You're immune!",
+      "confirm": "I made it, I stopped it, I'm immune! 💪"
+    },
+    {
+      "id": "chat-checkpoint",
+      "kind": "chat",
+      "slot": "open_questions",
+      "text": "Loop questions? Ask Pip! Or Continue for your badge challenge: your second real game.",
+      "context": "The child just learned: for loops with range(N) repeat N times counting from 0; while loops repeat as long as a check is true; != means not-equal; infinite loops happen when the check never becomes false, and Thonny's stop button or Ctrl+C escapes one. She made an infinite loop on purpose and stopped it herself. She knows if/else/==, input(), variables."
+    },
+    {
+      "id": "gate",
+      "kind": "gate",
+      "text": "🏅 BADGE CHALLENGE: Guess My Number\n\nWrite guess.py — a full game:\n1. A secret variable with a number from 1 to 20 (you pick it)\n2. Use input() to ask for a guess\n3. A while loop that keeps asking WHILE the guess is wrong (!=)\n4. When they finally get it, a triumphant winning message!\n\nExtra shine (not required): use if/elif inside the loop to say 'too high!' or 'too low!'\n\nPlay it, make sure you can actually win, then press 'Check my program!'",
+      "check": {
+        "type": "code_check",
+        "file_hint": "guess.py",
+        "must_contain_pattern": "(?s)^(?=.*while[^\\n]*!=[^\\n]*:)(?=(.*input\\s*\\(){2,})",
+        "must_pass_scanner": true,
+        "fail_soft_text": "Nearly a game! Pip is looking for a while loop using != that keeps asking with input() until the guess matches. Check the while line ends with a : and the asking happens inside (pushed in). You've got this!"
+      }
+    },
+    {
+      "id": "feynman",
+      "kind": "chat",
+      "slot": "feynman_confused_pip",
+      "text": "Teach Pip: why did our WHEEEE loop never stop, and how DO you stop one? Pip is worried about infinite loops now. Reassure Pip!",
+      "context": "Play a friendly learner who is slightly scared of infinite loops. Ask one worried follow-up (like: 'but what if I can't stop it and it runs forever and breaks the computer?'), then be reassured by her explanation (the check never became false; the stop button or Ctrl+C always works; it can't break anything) and thank her warmly. Keep each message to 2-3 sentences.",
+      "advance_after_turns": 3
+    },
+    {
+      "id": "badge-award",
+      "kind": "badge",
+      "text": "🏅 You earned the LOOP WRANGLER badge!\n\nTwo real games built now (quiz + guess-the-number), and you can make the computer do a MILLION things with three lines. You also broke your first program on purpose and fixed the world afterwards, which is the most programmer thing there is.\n\nNext quest: TURTLE TIME. 🐢 Everything you've learned starts drawing actual pictures on the screen."
+    }
+  ],
+  "deck": [
+    {
+      "id": "q5-range-zero",
+      "q": "What numbers does range(5) count through, and why is that five numbers?",
+      "a": "0, 1, 2, 3, 4. Computers start counting at zero, so it's still five numbers, just starting early."
+    },
+    {
+      "id": "q5-infinite",
+      "q": "What makes a loop infinite, and how do you stop one?",
+      "a": "Its check never becomes false (like while 1 == 1). Stop it with Thonny's red stop button or Ctrl+C. It can't hurt the computer."
+    },
+    {
+      "id": "q5-for-vs-while",
+      "q": "When would you pick for and when would you pick while?",
+      "a": "for when you know HOW MANY times (range). while when you don't know how many, just WHEN to stop (keep going while something is still true)."
+    }
+  ]
+}

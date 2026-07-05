@@ -1,0 +1,104 @@
+{
+  "id": "quest02",
+  "title": "Boxes with Names",
+  "badge": { "name": "Box Keeper", "emoji": "📦" },
+  "needs": ["quest01"],
+  "estimated_sessions": 1,
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "show",
+      "text": "Quest 2! 📦\n\nLast time you made the computer TALK. This time you'll make it REMEMBER.\n\nComputers remember things using variables. A variable is like a box with a label on it. You choose the label, you choose what goes inside."
+    },
+    {
+      "id": "first-variable",
+      "kind": "show",
+      "text": "Here's a box being made. The label is 'score' and we're putting 0 inside:",
+      "code": "score = 0",
+      "after": "The = sign here means 'put this inside'. So: make a box called score, put 0 in it. From now on, whenever you write score, the computer opens the box and uses what's inside."
+    },
+    {
+      "id": "predict-1",
+      "kind": "predict",
+      "text": "What do you think this prints?",
+      "code": "score = 0\nscore = 10\nprint(score)",
+      "reveal": "It prints: 10\n\nA box can only hold ONE thing at a time. When you put 10 in, the 0 gets replaced. The newest thing wins!"
+    },
+    {
+      "id": "try-1",
+      "kind": "try",
+      "text": "Make a box of your own! In Thonny, make a variable called favourite_animal with your actual favourite animal inside (remember: words need quotes!), then print it.\n\nSomething like:\n\nfavourite_animal = \"axolotl\"\nprint(favourite_animal)\n\nRun it!",
+      "confirm": "My box works!"
+    },
+    {
+      "id": "predict-2",
+      "kind": "predict",
+      "text": "Tricky one! What does this print? Look VERY carefully at the quotes.",
+      "code": "print(\"favourite_animal\")",
+      "reveal": "It prints: favourite_animal\n\nThe actual words, not what's in the box! Quotes mean 'say exactly this'. NO quotes means 'open the box with this label'. That tiny difference trips up even grown-up programmers, so if you got it, take a bow."
+    },
+    {
+      "id": "counting-up",
+      "kind": "show",
+      "text": "Now the coolest variable trick of all. A box can be updated using what's ALREADY inside it:",
+      "code": "score = 0\nscore = score + 10\nscore = score + 10\nprint(score)",
+      "after": "That prints 20. Read the middle lines like this: 'open the score box, add 10 to what you find, put the answer back in the box'. This is how games keep score, how apps count your streak, how everything counts everything!"
+    },
+    {
+      "id": "chat-checkpoint",
+      "kind": "chat",
+      "slot": "open_questions",
+      "text": "Questions about boxes? Ask Pip! Or press Continue when you're ready for the number-vs-word mystery.",
+      "context": "The child just learned: variables are labelled boxes made with =; a box holds one thing (new value replaces old); quotes mean literal words while no-quotes means open-the-box; score = score + 10 updates a box using its own contents. She knows print() from quest 1."
+    },
+    {
+      "id": "numbers-vs-words",
+      "kind": "predict",
+      "text": "One last mystery. These look almost the same. What do you think each line prints?",
+      "code": "print(5 + 5)\nprint(\"5\" + \"5\")",
+      "reveal": "First line: 10 — no quotes, so they're NUMBERS, and + does maths.\nSecond line: 55 — quotes make them WORDS, and + just sticks words together!\n\nThe computer treats numbers and words totally differently, even when they look alike. \"5\" is a drawing OF a five; 5 is the actual number."
+    },
+    {
+      "id": "gate",
+      "kind": "gate",
+      "text": "🏅 BADGE CHALLENGE: The Score Machine\n\nWrite a program called scores.py that:\n1. Makes a variable called score with 0 inside\n2. Adds 10 to it THREE times (using score = score + 10)\n3. Prints the score at the end\n\nBEFORE you run it: say out loud what number you think it will print. Then run it and see if you were right!\n\nSave it in your Coding folder and press 'Check my program!'",
+      "check": {
+        "type": "code_check",
+        "file_hint": "scores.py",
+        "must_contain_pattern": "(?s)^(?=.*score\\s*=\\s*0)(?=(.*score\\s*=\\s*score\\s*\\+){3,})(?=.*print\\s*\\(\\s*score\\s*\\))",
+        "must_pass_scanner": true,
+        "fail_soft_text": "So close! Pip is looking for: score = 0 at the top, then THREE lines that each add 10 using score = score + 10, then print(score) at the end. Check each piece and try again!"
+      }
+    },
+    {
+      "id": "feynman",
+      "kind": "chat",
+      "slot": "feynman_confused_pip",
+      "text": "Badge time! First, teach Pip: what's the difference between print(score) and print(\"score\")? Pip is going to play confused again. Set Pip straight!",
+      "context": "Play a friendly, curious learner who doesn't understand the difference between print(score) and print(\"score\"). Ask one confused follow-up (like: 'but they're the same word, so why does one show a number?'), then be convinced by her explanation and thank her warmly. Keep each message to 2-3 sentences.",
+      "advance_after_turns": 3
+    },
+    {
+      "id": "badge-award",
+      "kind": "badge",
+      "text": "🏅 You earned the BOX KEEPER badge!\n\nYou now know the computer's memory trick: labelled boxes, one thing per box, newest thing wins, and boxes can count using their own contents. That one idea powers every score, every streak, every save file in every game you've ever played.\n\nNext quest: Talking Programs — the computer finally listens to YOU."
+    }
+  ],
+  "deck": [
+    {
+      "id": "q2-box",
+      "q": "What happens to the old value when you put a new value in a variable?",
+      "a": "It's replaced. A box holds one thing at a time; the newest thing wins."
+    },
+    {
+      "id": "q2-quotes-vs-box",
+      "q": "What's the difference between print(score) and print(\"score\")?",
+      "a": "No quotes = open the box called score and show what's inside. Quotes = show exactly the word 'score'."
+    },
+    {
+      "id": "q2-numbers-words",
+      "q": "What does 5 + 5 make, and what does \"5\" + \"5\" make?",
+      "a": "10 and 55. Numbers do maths; words in quotes just get stuck together."
+    }
+  ]
+}

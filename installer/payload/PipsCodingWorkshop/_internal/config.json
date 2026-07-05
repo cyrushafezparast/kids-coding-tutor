@@ -1,0 +1,15 @@
+{
+  "model_endpoint": "http://localhost:11434/v1",
+  "model_name": "qwen3:4b-instruct",
+  "fallback_model_name": "llama3.2:3b",
+  "api_key": "",
+  "max_response_tokens": 250,
+  "temperature": 0.3,
+  "request_timeout_seconds": 90,
+  "guard_model_enabled": false,
+  "guard_model_name": "llama-guard3:1b",
+  "thonny_python": "%LOCALAPPDATA%\\Programs\\Thonny\\python.exe",
+  "child_name": "",
+  "workspace_dir": "Coding",
+  "data_dir": "data"
+}

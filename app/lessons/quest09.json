@@ -1,0 +1,82 @@
+{
+  "id": "quest09",
+  "title": "The Big Build",
+  "badge": { "name": "Builder", "emoji": "🏗️" },
+  "needs": ["quest08"],
+  "estimated_sessions": 4,
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "show",
+      "text": "Quest 9: THE BIG BUILD! 🏗️\n\nThis one is different. No new Python tricks. Instead, you're going to build a real project over several days, like real programmers do: pick it, plan it, build it piece by piece, show it off.\n\nIt will feel bigger than anything you've made. That's the point. And you already know every single tool it needs."
+    },
+    {
+      "id": "choose",
+      "kind": "show",
+      "text": "Choose your build (in your head for now — you'll tell Pip in a moment):\n\n🎨 THE DRAWING MACHINE — a program that asks what to draw and how big (input), then turtle-draws it with your Quest 7 tricks. A menu of at least 3 shapes.\n\n🎤 THE QUIZ SHOW — your Quest 4 quiz, super-sized: 8+ questions in lists, a score, encouraging messages, and a grand final verdict (if/elif: '8/8 LEGEND', '5+ Champion'...).\n\n📖 THE STORY MACHINE — a choose-your-own-adventure: the story asks what the hero does (input), and ifs take the story down different paths. At least 3 decisions and 4 different endings.\n\nAll three use: variables, input, if/elif, loops, and lists or functions. Pick the one that makes you grin."
+    },
+    {
+      "id": "chat-plan",
+      "kind": "chat",
+      "slot": "open_questions",
+      "text": "Tell Pip which build you picked and describe how it will work in YOUR words (what happens first? then what?). Planning in words before code is what the pros do. Pip will listen and maybe ask a question. (This is a talking step, not a coding step!)",
+      "context": "The child is choosing her Big Build project: Drawing Machine (turtle menu program), Quiz Show (8+ question quiz with lists and score), or Story Machine (choose-your-own-adventure with input/if paths). Ask ONE gentle planning question about her description (like what happens if the player types something unexpected, or which part she'll build first). Encourage her plan. Do not write the project for her; this is her plan.",
+      "advance_after_turns": 4
+    },
+    {
+      "id": "milestone-1",
+      "kind": "try",
+      "text": "🧱 MILESTONE 1: The Skeleton\n\nMake your project file (drawingmachine.py, quizshow.py or storymachine.py) and build JUST the opening: the welcome message and the FIRST question or menu, with input() catching the answer and one if doing something with it.\n\nSmall and working beats big and broken — another real programmer rule. Run it. Make sure the first piece works before you build the second!",
+      "confirm": "My skeleton runs!"
+    },
+    {
+      "id": "milestone-2",
+      "kind": "try",
+      "text": "🧱 MILESTONE 2: The Body\n\nNow build the middle: the rest of the questions/shapes/story-choices. Work in small bites and RUN IT AFTER EVERY BITE. When something breaks (something will — it always does), read the red clue: the line number tells you where to look.\n\nStuck for more than 10 minutes on one bug? Ask Pip! Paste the error and your code line. That's not cheating, that's what programmers do all day.",
+      "confirm": "The middle works!"
+    },
+    {
+      "id": "milestone-3",
+      "kind": "try",
+      "text": "🧱 MILESTONE 3: The Shine ✨\n\nMake it delightful: a title screen (get creative with print!), encouraging messages, a proper ending. If it's the quiz: a final verdict. The drawing machine: a victory lap from the turtle. The story: make the best ending REALLY good.\n\nThen the professional finish: play it start to end TWICE, trying weird answers on purpose (what happens if someone types banana at a yes/no question?). Fix anything that confused you.",
+      "confirm": "It shines! ✨"
+    },
+    {
+      "id": "gate",
+      "kind": "gate",
+      "text": "🏅 BADGE CHALLENGE: The Demo\n\nTwo parts:\n1. Press 'Check my program!' so Pip can safety-check your masterpiece file.\n2. THE REAL TEST: demo it to a real human being, start to finish, and let THEM drive. Watch where they get confused — that's treasure for a builder.\n\nAfterwards, tell Pip one thing you'd add next if you had another week. Every real project ends with that list!",
+      "check": {
+        "type": "code_check",
+        "file_hint": "your project file",
+        "must_contain_pattern": "(?s)^(?=.*input\\s*\\()(?=.*if\\s)(?=.*(for|while|def|\\[))",
+        "must_pass_scanner": true,
+        "fail_soft_text": "Pip expected to find input(), at least one if, and at least one of your power tools (a loop, a function or a list) in the file. Did you pick the right file? If it's all there and Pip still grumbles, tell Pip — the check might need fixing, not your code!"
+      }
+    },
+    {
+      "id": "feynman",
+      "kind": "chat",
+      "slot": "feynman_confused_pip",
+      "text": "Last step: tell Pip about your demo! Who tried it? Where did they get confused? And what's your 'if I had another week' idea?",
+      "context": "The child just demoed her multi-session Big Build project to a real person. Ask warmly about how the demo went and celebrate specifics. If she names a confusion the tester hit, agree that finding it is real programmer treasure. Acknowledge her next-week idea with genuine enthusiasm. Keep each message to 2-4 sentences.",
+      "advance_after_turns": 3
+    },
+    {
+      "id": "badge-award",
+      "kind": "badge",
+      "text": "🏅 You earned the BUILDER badge!\n\nRead this slowly, because it's true: you planned a project, built it in milestones, debugged it, polished it, and shipped it to a real user. That is the ENTIRE job of a software engineer. The projects get bigger; the loop you just did stays exactly the same.\n\nNext quest: Puzzle Power — training your brain for the tricky-thinking side of coding. 🧩"
+    }
+  ],
+  "deck": [
+    {
+      "id": "q9-milestones",
+      "q": "Why build a project in milestones instead of all at once?",
+      "a": "Small and working beats big and broken: run it after every bite so you always know which bite broke it."
+    },
+    {
+      "id": "q9-demo",
+      "q": "Why let someone ELSE drive when you demo your project?",
+      "a": "Watching where they get confused shows you what to fix — the builder can't see their own program with fresh eyes."
+    }
+  ]
+}

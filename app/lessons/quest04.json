@@ -1,0 +1,97 @@
+{
+  "id": "quest04",
+  "title": "Making Choices",
+  "badge": { "name": "Decider", "emoji": "🔀" },
+  "needs": ["quest03"],
+  "estimated_sessions": 2,
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "show",
+      "text": "Quest 4! 🔀\n\nYour programs can talk and listen. Today they learn to DECIDE.\n\nThe magic word is if. It works exactly like it does in real life: IF it's raining, take an umbrella. IF the answer is right, say hooray. The computer checks something, and different things happen depending on the answer."
+    },
+    {
+      "id": "first-if",
+      "kind": "show",
+      "text": "Here's a program deciding whether someone guessed right:",
+      "code": "answer = input(\"What is 2 + 2? \")\nif answer == \"4\":\n    print(\"Correct! You maths wizard!\")\nelse:\n    print(\"Not quite! It was 4.\")",
+      "after": "Three new things here:\n1. == (TWO equals signs) asks 'are these the same?'\n2. else means 'otherwise, do this instead'\n3. The lines that are pushed in (indented) belong to their if or else. Thonny pushes them in for you when you end a line with :"
+    },
+    {
+      "id": "equals-trap",
+      "kind": "show",
+      "text": "⚠️ Now for the computer's most famous trick question. Look at these two:",
+      "code": "score = 4      # ONE equals: PUT 4 in the box\nscore == 4     # TWO equals: ASK 'is the box 4?'",
+      "after": "One = PUTS something in a box. Two == ASKS if things match. Mix them up inside an if and Python shows a red error. EVERY programmer alive has made this mistake. Now you know the secret before most grown-ups do!"
+    },
+    {
+      "id": "predict-1",
+      "kind": "predict",
+      "text": "What does this program print if someone types the answer badger?",
+      "code": "animal = input(\"Guess my favourite animal: \")\nif animal == \"badger\":\n    print(\"YES! How did you know?!\")\nelse:\n    print(\"Nope, try again tomorrow!\")",
+      "reveal": "It prints: YES! How did you know?!\n\nThe box holds badger, the == check matches, so the pushed-in line under if runs, and the else part gets skipped completely. Only one road gets taken!"
+    },
+    {
+      "id": "try-1",
+      "kind": "try",
+      "text": "Build a one-question quiz of your own in Thonny! Pick your own question, use input() to get the answer, == to check it, and print something different for right and wrong.\n\nTest it BOTH ways: answer it right once, wrong once. Checking both roads is what real programmers call testing!",
+      "confirm": "Both roads work!"
+    },
+    {
+      "id": "chat-checkpoint",
+      "kind": "chat",
+      "slot": "open_questions",
+      "text": "Questions about if, else, ==, or the pushed-in lines? Ask away! Or Continue for the elif upgrade.",
+      "context": "The child just learned: if with == comparison, else, indented blocks belong to their if/else, = puts a value in a variable while == asks if values match, and testing both branches. She knows input(), variables, print() and string + glue from earlier quests."
+    },
+    {
+      "id": "elif",
+      "kind": "show",
+      "text": "One more tool: elif (short for 'else if') lets you check LOTS of things in a row:",
+      "code": "colour = input(\"What colour is my dragon? \")\nif colour == \"green\":\n    print(\"Yes! A classic green dragon.\")\nelif colour == \"gold\":\n    print(\"Ooh, so close. Gold is his bathtime colour.\")\nelse:\n    print(\"Nope! He's green (usually).\")",
+      "after": "The computer checks each one from the top and takes the FIRST road that matches. If none match, else catches everything left over."
+    },
+    {
+      "id": "gate",
+      "kind": "gate",
+      "text": "🏅 BADGE CHALLENGE: The Quiz Master (part 1 of your first real GAME!)\n\nWrite quiz.py:\n1. A score variable starting at 0\n2. At least THREE questions, each using input()\n3. Each question checked with if and ==, adding 10 to score when it's right (score = score + 10)\n4. At the end, print their score\n\nTest it by playing it yourself! Get some right and some wrong on purpose and check the score is fair. Then press 'Check my program!'",
+      "check": {
+        "type": "code_check",
+        "file_hint": "quiz.py",
+        "must_contain_pattern": "(?s)^(?=.*score\\s*=\\s*0)(?=(.*input\\s*\\(){3,})(?=(.*if\\s[^\\n]*==){3,})(?=(.*score\\s*=\\s*score\\s*\\+){3,})(?=.*print\\s*\\()",
+        "must_pass_scanner": true,
+        "fail_soft_text": "A quiz this good takes a few tries! Pip is looking for: score = 0 at the top, three input() questions, three if checks with == that each do score = score + 10, and a print of the score at the end. Which piece is missing?"
+      }
+    },
+    {
+      "id": "feynman",
+      "kind": "chat",
+      "slot": "feynman_confused_pip",
+      "text": "Teach Pip: what's the difference between = and ==? Pip's playing confused again, and this one REALLY confuses Pip!",
+      "context": "Play a friendly, curious learner who keeps mixing up = and ==. Ask one confused follow-up (like: 'so why does the computer need two different ones at all?'), then be convinced by her explanation (one puts things in boxes, one asks if things match) and thank her warmly. Keep each message to 2-3 sentences.",
+      "advance_after_turns": 3
+    },
+    {
+      "id": "badge-award",
+      "kind": "badge",
+      "text": "🏅 You earned the DECIDER badge!\n\nAnd more than that: quiz.py is a real, playable GAME that you built. Questions, scoring, winning... that's a game! Show someone in your house and watch them play it.\n\nNext quest: Doing It Again — loops, the trick that turns 100 lines of code into 3."
+    }
+  ],
+  "deck": [
+    {
+      "id": "q4-equals",
+      "q": "What does == ask that = doesn't?",
+      "a": "== asks 'are these two things the same?'. A single = puts a value into a variable box. Mixing them up in an if causes an error."
+    },
+    {
+      "id": "q4-indent",
+      "q": "Why are some lines pushed in (indented) under an if?",
+      "a": "The pushed-in lines BELONG to that if. They only run when the if's check matches."
+    },
+    {
+      "id": "q4-elif",
+      "q": "With if/elif/elif/else, how many roads does the computer take?",
+      "a": "Exactly one: the first one from the top that matches, or else if none do."
+    }
+  ]
+}

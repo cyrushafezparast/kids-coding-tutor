@@ -1,0 +1,92 @@
+PIP'S CODING WORKSHOP — A GUIDE FOR GROWN-UPS
+=============================================
+
+WHAT THIS IS
+
+A self-contained "learn to code" workshop for your child. A friendly tutor
+character called Pip walks her through 14 quests, from her first line of
+Python to building her own games and apps. She earns badges, builds real
+projects, and can ask Pip questions along the way.
+
+The "AI" answering her questions runs ENTIRELY ON THIS COMPUTER. There is
+no account, no login, no subscription, and nothing she types is sent over
+the internet. Unplug the router and it all still works.
+
+
+WHAT'S ON THE COMPUTER AFTER SETUP
+
+  - Pip's Coding Workshop (desktop shortcut): the lessons and tutor
+  - Thonny (desktop shortcut): the editor where she writes real code
+  - Ollama: the engine that runs the tutor's AI brain, invisibly
+  - A "Coding" folder on the desktop: where her programs live
+
+
+HOW IT KEEPS HER SAFE — AND THE HONEST LIMITS
+
+Layers you don't see:
+
+  - The tutor only talks about coding. Messages about feelings, personal
+    problems or personal information get a kind, fixed response that
+    suggests talking to a trusted grown-up — the AI never handles those.
+  - Everything the AI says is checked by a separate filter before she
+    sees it. Anything about deleting files, controlling the computer,
+    passwords or the internet is stopped and replaced.
+  - Every program she writes is safety-checked before Pip looks at it,
+    and a "Check my program!" button teaches her to make checking a habit.
+  - Installing extras happens only through a fixed shelf of five
+    kid-friendly packages that were checked and fingerprint-locked when
+    this workshop was built. The shelf re-verifies itself before every
+    single install. There is no path from the workshop to the open
+    internet's package stores.
+  - Nothing updates itself. What was checked is what runs, until the
+    person who gave you this stick updates it by hand.
+
+The honest limits (please read this bit):
+
+  - This is a seatbelt, not a cage. Thonny is a real programming tool,
+    and code she writes there runs like any real program. The workshop
+    checks her code and teaches good habits, but it cannot physically
+    stop a determined kid with her own ideas — and honestly, if she gets
+    there, that's a sign she's ready for a more grown-up conversation
+    about computers, not more locks.
+  - The AI is a small, local brain. It's good at beginner coding help,
+    but it can misunderstand or be confidently wrong sometimes. The
+    lessons themselves are fixed and human-written; only the chat
+    answers come from the AI.
+  - It does not replace your judgment about screen time or supervision.
+
+
+THE ACTIVITY LOG (WRITTEN FOR YOU)
+
+The workshop keeps a local log of sessions, badges, package installs and
+anything the safety layers flagged, at:
+
+  C:\Users\<her username>\AppData\Local\Programs\PipsCodingWorkshop\data\
+
+The file tutor-log.jsonl is the full record. Anything marked "urgent"
+(for example, a message suggesting she's upset about something serious)
+deserves a conversation the same day. She is told the log exists — it's
+not surveillance, it's the workshop keeping notes for her grown-ups.
+
+
+IF SOMETHING BREAKS
+
+  - "Pip is having a nap": the AI engine isn't running. Restart the
+    computer; it starts itself.
+  - A file called crash.log appears in the app folder: send it to the
+    person who gave you this stick.
+  - Windows SmartScreen may say "Windows protected your PC" the first
+    time the Workshop runs. This happens to ALL small apps that aren't
+    from big companies (signing certificates cost hundreds a year).
+    Click "More info", then "Run anyway". It only asks once.
+
+
+WHAT SHE'LL BE ABLE TO DO BY THE END
+
+Write real Python fluently for her level: variables, choices, loops,
+functions, lists. Draw with code. Build and finish multi-day projects.
+Install packages the safe way and explain WHY the safe way matters.
+Make an actual video game with a score, and an app with buttons. Solve
+logic puzzles by planning first. Demo her work to other humans.
+
+That last skill is the secret goal of the whole thing.
