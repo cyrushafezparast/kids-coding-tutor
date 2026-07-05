@@ -38,6 +38,8 @@ class TutorApp:
 
         # A config.json next to the exe (parent-editable) wins over the
         # bundled default.
+        root.minsize(840, 560)
+
         cfg_path = os.path.join(APP_DIR, "config.json")
         if not os.path.exists(cfg_path):
             cfg_path = os.path.join(BUNDLE_DIR, "config.json")
@@ -77,6 +79,13 @@ class TutorApp:
         main = tk.Frame(self.root, bg=COLORS["bg"])
         main.pack(fill="both", expand=True)
 
+        # Sidebar packs FIRST: Tk clips later-packed widgets when the window
+        # shrinks, so this order keeps the buttons alive at half-screen and
+        # lets the chat pane absorb the squeeze instead.
+        side = tk.Frame(main, bg=COLORS["sidebar"], width=250)
+        side.pack(side="right", fill="y", padx=(6, 12), pady=12)
+        side.pack_propagate(False)
+
         # Chat pane
         left = tk.Frame(main, bg=COLORS["bg"])
         left.pack(side="left", fill="both", expand=True, padx=(12, 6), pady=12)
@@ -101,11 +110,6 @@ class TutorApp:
                   bg=COLORS["button"], fg="white",
                   font=("Segoe UI", 11, "bold"), padx=16).pack(
             side="left", padx=(8, 0))
-
-        # Sidebar
-        side = tk.Frame(main, bg=COLORS["sidebar"], width=250)
-        side.pack(side="right", fill="y", padx=(6, 12), pady=12)
-        side.pack_propagate(False)
 
         self.quest_label = tk.Label(side, text="", bg=COLORS["sidebar"],
                                     font=("Segoe UI", 13, "bold"),
@@ -232,6 +236,20 @@ class TutorApp:
             self._say("Pip 🐣", step["reveal"])
             self.action_btn.configure(text="Continue ➜", state="normal")
             self.mode = ("step", "show")
+            # Live reaction to HER guess (arrives after the reveal; the
+            # lesson never waits on the model).
+            self._react_async(
+                "The child just answered a prediction question and has now "
+                "seen the correct answer. React in ONE or TWO short "
+                "sentences to HER SPECIFIC guess: if she was right, "
+                "congratulate her enthusiastically and name what she got "
+                "right; if partly right, celebrate the close part; if "
+                "wrong, warmly praise the attempt and the thinking. Do NOT "
+                "repeat the lesson explanation — she just read it.",
+                "PREDICTION QUESTION:\n" + step["text"] +
+                ("\nCODE:\n" + step["code"] if step.get("code") else "") +
+                "\nCORRECT ANSWER SHE HAS NOW SEEN:\n" + step["reveal"] +
+                "\nHER GUESS WAS: " + text)
             return
 
         # Free chat through the safety pipeline, off the UI thread.
@@ -295,10 +313,27 @@ class TutorApp:
             return
         passed, kid_message = self.session.submit_gate(source)
         if passed:
+            # Personal congratulation on her actual code, live.
+            self._react_async(
+                "The child just PASSED a badge challenge with the program "
+                "below. Congratulate her in ONE to THREE sentences and "
+                "refer to something SPECIFIC and nice in her code (a "
+                "variable name she chose, a message she wrote, a clever "
+                "bit). Be genuinely delighted, not generic.",
+                "HER PROGRAM (" + (name or "her file") + "):\n" + source)
             step = self.session.advance_step()
             self._render_step(step)
         else:
             self._say("Pip 🐣", kid_message)
+
+    def _react_async(self, instruction, content):
+        """Fire a live model reaction; it appears when ready and is skipped
+        silently if the model is down."""
+        def worker():
+            reply = self.session.model_react(instruction, content)
+            if reply:
+                self.root.after(0, lambda: self._say("Pip 🐣", reply))
+        threading.Thread(target=worker, daemon=True).start()
 
     def _check_code_dialog(self):
         source, name = self._pick_workspace_file()

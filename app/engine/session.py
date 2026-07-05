@@ -95,6 +95,23 @@ class TutorSession:
         self.chat_history.append({"role": "assistant", "content": approved})
         return approved
 
+    def model_react(self, instruction, content):
+        """One-shot bounded slot: a live reaction to something she just did
+        (a prediction guess, a passed gate). Full L4 filtering; returns None
+        if the model is unavailable so callers can skip gracefully — the
+        authored lesson text never depends on this."""
+        try:
+            raw = self.model.chat(BASE_SYSTEM_PROMPT + "\n\n" + instruction,
+                                  [{"role": "user", "content": content}])
+        except ModelUnavailable as exc:
+            self.log.record("model_error", level="warning", detail=str(exc))
+            return None
+        approved, flag = safety.filter_output(raw)
+        if flag:
+            self.flags += 1
+            self.log.safety_flag(flag)
+        return approved
+
     # -- step actions (called by UI buttons) --------------------------------------
 
     def advance_step(self):
